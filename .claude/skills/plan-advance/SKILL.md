@@ -10,6 +10,10 @@ allowed-tools: Bash(git fetch *), Bash(git diff *), Bash(git show *), Bash(git m
 
 `$ARGUMENTS` is `<plan-file-path> [merged-commit-sha]`.
 
+This usually runs at the end of a long session, so every turn re-reads a large context. That
+re-reading, not the work, is most of what this skill costs. Batch independent calls into one
+turn, and don't re-fetch what's already in context.
+
 ## Scope the diff
 
 - `merged-commit-sha` given → that precursor already squash-merged to `origin/main`. Diff is
@@ -21,16 +25,24 @@ allowed-tools: Bash(git fetch *), Bash(git diff *), Bash(git show *), Bash(git m
   `...HEAD` — that would drop anything not yet committed). Run `git status` too, so you know
   whether you're looking at a clean branch, a dirty one, or a mix, and say so in the report.
 
-Read the full diff, not just the stat — a follow-up commit or an uncommitted edit is where a
+Do all of that in one turn: a single Bash call chaining fetch, `git status --short` and
+`git diff --stat`, with the plan's `Read` beside it.
+
+Then know the full diff, not just the stat. A follow-up commit or an uncommitted edit is where a
 rename, a signature change, or a reversed decision actually happened, and the stat won't show
-you that.
+you that. If this conversation wrote the change and the edits are still in context (not
+compacted away), you already know those hunks. Fetch only the files you didn't edit here, or
+whose edits you no longer see. Leave lockfiles, snapshots and binary files out of the fetch.
 
 ## Find the seam
 
-Read the plan file at `<plan-file-path>` in full. Match the diff's file list against the plan's
-first not-yet-landed `## PR N` section — that's almost always the one this diff implements. If the
-diff spans two PR sections or only partially covers one, say so before doing anything else; don't
-guess silently.
+Match the diff's file list against the plan's first `## PR N` section, which is the next one to
+land. That's almost always the one this diff implements. If the diff spans two PR sections or
+only partially covers one, say so before doing anything else; don't guess silently.
+
+A plan not in the shape `AGENTS.md` § Claude Code plans defines (PRs nested under a grouping
+heading, say) is still foldable. Fold it, and say in the report that `/plan-adopt` would have
+reshaped it.
 
 ## Rewrite, don't annotate
 
@@ -47,8 +59,11 @@ changelog, not the old plan with strikethrough. Concretely:
 3. **Reconcile every reference against what actually shipped, not what was planned.** Walk
    `Context`, `Decisions`, and every remaining `## PR N` section for filenames, function names,
    types, and API shapes the diff changed — a rename, a signature that grew a parameter, a
-   decision that was reversed mid-review. Read the current file at that path (via `Read`)
-   before asserting it still matches; the plan is very often stale here even on small precursors.
+   decision that was reversed mid-review. Check the current code before asserting a reference
+   still matches; the plan is very often stale here even on small precursors. List every
+   reference first, then check them all in one call, with one `grep -n` across the named
+   symbols and paths, rather than one `Read` per file. Read a whole file only when the grep
+   can't settle a shape.
    A follow-up commit that changed course between PR 1 and its own last commit is what future PRs
    need to see reflected — not the first-draft version.
 4. **Renumber what's left starting at PR 1.** The reader implementing the next PR shouldn't have
@@ -59,6 +74,13 @@ changelog, not the old plan with strikethrough. Concretely:
 6. **Update `## Verification`** if it named steps specific to the landed PR (e.g. a manual QA step
    for UI that PR built) — drop what's now covered by the merged PR's own tests, keep what still
    applies to what's left.
+
+## Write it in place
+
+"Rewrite" describes how the result reads, not how it's written. Writing the whole file back
+outputs every unchanged line, and output tokens are the costly kind. So delete the landed
+section by its heading range, renumber the `PR N` headings and cross-references in one scripted
+pass, and `Edit` only the prose that changes. Write the whole file only when most of it changes.
 
 ## When that was the last PR
 
@@ -78,4 +100,5 @@ follow-ups where work is tracked, rather than keep a husk around to hold them.
 
 Before writing, summarize: which PR section was folded in, what got promoted into Context/Decisions
 (and why it's load-bearing), and every reference you changed because the code diverged from the
-plan (old → new). Then write the file and note the new PR numbering.
+plan (old → new). Then write the file and note the new PR numbering. Keep it to those items, one
+line each where one line will do, and don't restate the plan's content.

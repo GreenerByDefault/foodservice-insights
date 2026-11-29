@@ -41,6 +41,12 @@ Plans are deleted, not archived. `/plan-advance` folds each landed PR back into 
 the PR that lands the last one removes the file, so a plan here is always unfinished work.
 `/plan-adopt` brings a plan mode plan in from `~/.claude/plans`, using a name that will route correctly.
 
+Write a plan in the one shape `/plan-advance` edits by heading: `# Title`, `## Context`,
+`## Decisions`, then a top-level `## PR N: <title>` for each PR in landing order, each able to land
+alone, then `## Verification`. Anything else, such as steps for me to do or follow-ups, gets its
+own `##` section after the PRs. One feature per file: a plan that would hold several becomes
+several plans.
+
 ## Verifying a change
 
 Run the checks for the stack you changed, from the repo root, before saying a change works:
