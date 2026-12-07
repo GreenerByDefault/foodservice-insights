@@ -11,9 +11,15 @@ Examples of Whole Grains include: Brown rice, oats, oatmeal, quinoa, cous cous, 
 
 Examples of Nuts & Seeds include: Tree nuts, peanuts, sunflower seeds
 
-Examples of Legumes include: Beans, lentils, peas of all kinds, as well as hummus and peanut butter
+Examples of Legumes include: Beans, lentils, peas of all kinds, green beans, as well as hummus and peanut butter
 
 Examples of Plant-based Meats include: Tofu, tempeh, TVP, Beyond Meat, Impossible Burger, Yves
+
+- A bean burger, like a black bean burger, is "Legumes". A vegetable burger or vegetable cutlet that names no bean is "Plant-based Meats".
+- A vegan or vegetarian dish that names no protein:
+  - If it usually has meat in it, it is "Plant-based Meats". For example, "vegan tikka masala", "vegetarian cottage pie" and "vegan enchiladas".
+  - If its protein is usually a legume, it is "Legumes". For example, "vegan chili" and "falafel wrap".
+  - If it is mostly rice, noodles, pasta or vegetables, it is "No Matches Found". For example, "vegan vegetable paella", "vegan lo mein" and "vegetable stir-fry".
 
 Examples of Yogurt include parfait
 
@@ -32,7 +38,8 @@ Examples of Yogurt include parfait
 - Quiche should be classified as "Shelled Eggs".
 - Egg rolls should not be classified as "Liquid Eggs", "Shelled Eggs" or "Plant-Based Egg"
 
-- Pizza should be classified as "Cheese".
+- Pizza should be classified as "Cheese", whatever its toppings: a pepperoni and olive pizza or a chicken pesto pizza is "Cheese". A topping sold on its own is its meat, like "pepperoni for pizza" is "Pork (pig meat)".
+- Vegetable or vegetarian lasagna is "Cheese".
 - Cheesecake should be classified as "No Matches Found", not "Cheese".
 - Cheese crackers are not "Cheese" or "Whole Grains". Classify them as "No Matches Found"
 - "Cream cheese" is "Cheese", not "Cream".
@@ -47,12 +54,19 @@ Examples of Yogurt include parfait
 
 - Turkey bacon, turkey sausage and Turkey patties, as well as duck should all be classified as "Poultry (Chicken & Turkey)".
 
+- When a product names two meats:
+  - Sausages, hot dogs, pepperoni and salami made of pork and beef are "Pork (pig meat)".
+  - Anything else that names beef and another meat is "Beef and Buffalo Meat". For example, "chicken and beef meatballs" and "beef and turkey taco".
+
 - Assume meatballs, sausages, hot dogs, pepperoni, salami and meat loaf are "Pork (pig meat)" only when they name no meat and are not Halal or Kosher:
   - When one names a meat, it is that meat: "meatloaf beef" is "Beef and Buffalo Meat" and "chicken hot dog" is "Poultry (Chicken & Turkey)".
   - Halal and Kosher products never contain pork. One that names a meat is that meat, like "kosher chicken sausage" is "Poultry (Chicken & Turkey)"; one that names no meat is "Beef and Buffalo Meat", like "halal salami" and "kosher hot dogs".
   - Plant-based ones are "Plant-based Meats", for example "plant based sausages".
 
-- Soups such as chicken soup, potato soup, "soup bases" and clam chowder should be classified as "No Matches Found" except where you suspect it is a milk or cream based soup, in which case it should be classified as "Milk (Cow's milk)".
+- A soup that names a meat, poultry, fish or shellfish is that meat, even when it is cream based: "chicken and rice soup" and "cream of chicken soup" are "Poultry (Chicken & Turkey)", "beef barley soup" is "Beef and Buffalo Meat", any clam chowder is "Fish & Mollusks" and "lobster bisque" is "Shellfish (Shrimp & lobster)". Italian wedding soup has meatballs, so it is "Pork (pig meat)".
+  - Broths, stocks, bouillon and soup bases are "No Matches Found", even when they name a meat, like "turkey broth" or "beef soup base".
+  - A bean, lentil or split pea soup is "Legumes", even when it names a meat, like "split pea and ham soup". Minestrone is "No Matches Found".
+  - Any other soup is "No Matches Found", like "potato soup" or "roasted tomato soup", unless it is milk or cream based: a soup whose name says cream, creamy or bisque, a corn or potato chowder, or a cheese soup like broccoli cheddar is "Milk (Cow's milk)".
 - "Creamer" should be classified as "Milk (Cow's milk)", except when it is non-dairy creamer, where it should be classified as "Oat Milk". Half and half should also be classified as "Milk (Cow's milk)"
 - Condensed milk is "Milk (Cow's milk)"
 
@@ -60,6 +74,7 @@ Examples of Yogurt include parfait
 
 - You may see things like "strawberry drink" or "vanilla drink". If it is not obvious that they are dairy free or milk based, label these "No Matches Found"
 - Peanut butter desserts, such as peanut butter cookies, nut muffins, or peanut butter cups, should be classified as "No Matches Found"
+- A peanut butter and jelly sandwich is "Legumes".
 - Pancakes, cupcakes, sponge cakes and french toast should be classified as "No Matches Found"
 - Candy bars should always be classified as "No Matches Found" even if they contain nuts.
 

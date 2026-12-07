@@ -31,7 +31,7 @@ If you see abbreviations, please guess what they are using the rest of the name 
 - If you encounter a whole grain snack chip, return "snack chip" without the wholegrain.
 - Crema is cream
 - if you see a dressing such as "ranch dressing" or "caesar dressing", do not just say "dressing" return the type of dressing.
-- If the food is "baby food" or "paediatric" then output only "babyfood"
+- If the food is jarred baby food, like "baby food chicken & gravy stage 2", then output only "babyfood". A pureed, minced or texture-modified meal is not baby food, even a pediatric one: keep its meat and its texture, like "pediatric turkey puree" would be "turkey puree" and "IDDSI level 4 beef stew" would be "pureed beef stew"
 - If an Item is described as "for" something else, then just list the former. I.e. "cheese for omelet" should just be "Cheese". "carrots for salad" should just be "carrots"
 - for "overnight oats" return "oatmeal"
 - if product is referred to a "double" then leave double in the name. For example, "double cheeseburger" should be classified as "double cheeseburger" not "cheeseburger"/
