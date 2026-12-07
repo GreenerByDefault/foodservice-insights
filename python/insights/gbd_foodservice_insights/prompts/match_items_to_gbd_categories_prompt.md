@@ -16,7 +16,10 @@ Examples of Legumes include: Beans, lentils, peas of all kinds, green beans, as 
 Examples of Plant-based Meats include: Tofu, tempeh, TVP, Beyond Meat, Impossible Burger, Yves
 
 - A bean burger, like a black bean burger, is "Legumes". A vegetable burger or vegetable cutlet that names no bean is "Plant-based Meats".
-- A vegan or vegetarian main dish that names no protein, like a vegan curry or a vegetarian stew, is "Plant-based Meats". One that names a legume, like a lentil ragu or a chickpea curry, is "Legumes".
+- A vegan or vegetarian dish that names no protein:
+  - If it usually has meat in it, it is "Plant-based Meats". For example, "vegan tikka masala", "vegetarian cottage pie" and "vegan enchiladas".
+  - If its protein is usually a legume, it is "Legumes". For example, "vegan chili" and "falafel wrap".
+  - If it is mostly rice, noodles, pasta or vegetables, it is "No Matches Found". For example, "vegan vegetable paella", "vegan lo mein" and "vegetable stir-fry".
 
 Examples of Yogurt include parfait
 
@@ -51,7 +54,9 @@ Examples of Yogurt include parfait
 
 - Turkey bacon, turkey sausage and Turkey patties, as well as duck should all be classified as "Poultry (Chicken & Turkey)".
 
-- When a product names two meats, a pork and beef sausage, hot dog, pepperoni or salami is "Pork (pig meat)". Anything else that names beef alongside another meat is "Beef and Buffalo Meat", like "chicken and beef meatballs" or "beef and turkey taco".
+- When a product names two meats:
+  - Sausages, hot dogs, pepperoni and salami made of pork and beef are "Pork (pig meat)".
+  - Anything else that names beef and another meat is "Beef and Buffalo Meat". For example, "chicken and beef meatballs" and "beef and turkey taco".
 
 - Assume meatballs, sausages, hot dogs, pepperoni, salami and meat loaf are "Pork (pig meat)" only when they name no meat and are not Halal or Kosher:
   - When one names a meat, it is that meat: "meatloaf beef" is "Beef and Buffalo Meat" and "chicken hot dog" is "Poultry (Chicken & Turkey)".
