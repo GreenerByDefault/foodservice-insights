@@ -31,8 +31,6 @@ Send them with a note that unspecified non-dairy milk has its own factor (P2).
   usually has meat. Confirm; three verified pasta primavera rows are still Plant-based Meats.
 - **Q5. Meat-flavored instant noodles.** Chicken-flavor noodle pots are mostly Poultry, but
   F1.12 suggests a flavor is not meat. Ask whether they are No Matches Found.
-- **Q6. Meat loaf GBD labeled Beef.** M3 (Pork for meat loaf that names no meat) moved 8 rows
-  GBD had labeled Beef. Rows that hint at beef (grass-fed, wagyu) stayed Beef. Confirm.
 
 ### How an answer becomes a change
 
