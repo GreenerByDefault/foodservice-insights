@@ -59,8 +59,10 @@ Examples of Yogurt include parfait
   - Anything else that names beef and another meat is "Beef and Buffalo Meat". For example, "chicken and beef meatballs" and "beef and turkey taco".
 
 - When meat loaf, meatballs, sausages, hot dogs, pepperoni or salami name no meat and are not Halal or Kosher, assume their usual recipe:
-  - Meat loaf and meatballs are "Beef and Buffalo Meat", because they are beef, or beef and pork. For example "meatloaf dinner", "spaghetti and meatballs" and "meatball sub".
-  - Sausages, hot dogs, pepperoni and salami are "Pork (pig meat)", because they are pork, or pork and beef.
+  - Meat loaf is "Beef and Buffalo Meat", because it is usually beef.
+  - Meatballs are "Beef and Buffalo Meat", because they are usually beef or a blend of beef and pork, and a blend of beef and another meat is Beef.
+  - Sausages, pepperoni and salami are "Pork (pig meat)", because they are usually pork or a blend of pork and beef, which for these is Pork.
+  - Hot dogs are "Pork (pig meat)": an all-beef hot dog says it is beef, so one that does not is usually a blend with pork.
   - When one names a meat, it is that meat: "turkey meatloaf" and "chicken hot dog" are "Poultry (Chicken & Turkey)".
   - Halal and Kosher products never contain pork. One that names a meat is that meat, like "kosher chicken sausage" is "Poultry (Chicken & Turkey)"; one that names no meat is "Beef and Buffalo Meat", like "halal salami" and "kosher hot dogs".
   - Plant-based ones are "Plant-based Meats", for example "plant based sausages".
