@@ -74,6 +74,19 @@ _NAMES_OTHER_MEAT: Final = (
 )
 _NAMES_PORK: Final = r"\bpork|\bham\b|bacon|gammon|\bpig\b|non.?halal"
 _NOT_A_MEAT: Final = r"\bvegan\b|vegetarian|plant.?based|meatless|veggie|pizza"
+_VEGAN_WORDS: Final = r"\bvegan\b|vegetarian|\bveggie\b|plant.?based|meatless|\(v[eg]\)"
+_DISH_WORDS: Final = (
+    r"pasta|penne|spaghetti|rigatoni|ravioli|gnocchi|primavera|orzo|lasagn|noodle|lo mein"
+    r"|chow mein|pad thai|\brice\b|paella|risotto|biry?i?ani|\bbowl\b|stir.?fr|curry|stew|tagine"
+    r"|tikka|korma|masala|chill?i\b|enchilada|cottage|shepherd|mou?ss?aka|burrito|nachos|keema"
+    r"|casserole|\bpie\b|\bwrap\b|\btaco|ragout|entr[eé]e|\bmain\b"
+)
+_NAMES_A_PROTEIN: Final = (
+    r"tofu|tempeh|seitan|quorn|\bsoy|\btvp\b|lentil|\bbeans?\b|\bbn\b|chick.?pea|garbanzo"
+    r"|falafel|\bdh?al\b|dahl|edamame|hummus|chick.?n|chicken|\bchix|beef|pork|\bham\b|bacon"
+    r"|turkey|duck|lamb|fish|salmon|\bcod\b|tuna|shrimp|prawn|sausage|burger|nugget|crumble"
+    r"|\bmince\b|meatball|\bballs?\b|cheese|\begg\b"
+)
 
 # Kinds of product that take judgment, matched case-insensitively against the product name.
 HARD_SLICES: Final[Mapping[str, str]] = {
@@ -91,6 +104,12 @@ HARD_SLICES: Final[Mapping[str, str]] = {
     "unnamed_meat": (
         rf"^(?!.*(?:{_NAMES_OTHER_MEAT}|{_NAMES_PORK}|{_NOT_A_MEAT}))"
         rf"(?=.*(?:{_DEFAULT_MEAT_PRODUCTS}))"
+    ),
+    # A vegan or vegetarian dish that names no protein, which the match prompt splits three ways:
+    # "vegan tikka masala" is Plant-based Meats, "vegan chili" Legumes, "vegan lo mein" No Matches
+    # Found.
+    "vegan_dish": (
+        rf"^(?!.*(?:{_NAMES_A_PROTEIN}))(?=.*(?:{_VEGAN_WORDS}))(?=.*(?:{_DISH_WORDS}))"
     ),
 }
 # A meatball, sausage or the like that names another meat, or Halal or Kosher, and no pork: where

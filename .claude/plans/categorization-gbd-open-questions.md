@@ -25,10 +25,6 @@ Send them with a note that unspecified non-dairy milk has its own factor (P2).
 - **Q3. Cream soups that name a meat.** GBD agreed to S3, which made lobster bisque Milk, but
   chose S1 B (a soup is its meat). Eric ruled that the meat wins: cream of chicken is Poultry,
   every clam chowder Fish & Mollusks, lobster bisque Shellfish. Confirm.
-- **Q4. Vegan dishes of rice, noodles, pasta or vegetables.** GBD's V1 makes a vegan main that
-  names no protein Plant-based Meats, but their F1.12 and P4 make vegan noodles and vegan fried
-  rice No Matches Found. The prompt reconciles them: Plant-based Meats only for a dish that
-  usually has meat. Confirm; three verified pasta primavera rows are still Plant-based Meats.
 
 ### How an answer becomes a change
 
