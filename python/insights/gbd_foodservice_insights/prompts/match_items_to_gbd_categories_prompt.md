@@ -67,8 +67,13 @@ Examples of Yogurt include parfait
   - Halal and Kosher products never contain pork. One that names a meat is that meat, like "kosher chicken sausage" is "Poultry (Chicken & Turkey)"; one that names no meat is "Beef and Buffalo Meat", like "halal salami" and "kosher hot dogs".
   - Plant-based ones are "Plant-based Meats", for example "plant based sausages".
 
+- A product that names a meat, poultry, fish or shellfish only as its flavor is "No Matches Found", because it has little or none of that meat in it. This wins over the soup rule below.
+  - Broths, stocks, bouillon, gravies and bases, like "turkey broth", "beef stock cubes", "chicken gravy" and "chicken soup base". A meat served with gravy or broth is that meat, like "roast turkey with gravy", and so is a gravy with pieces of meat in it, like "sausage gravy".
+  - Instant noodles, instant soups and instant pasta, which are made by adding hot water, whatever flavor they name, like "chicken flavor instant noodles", "beef ramen cup", "shrimp cup noodles" and "chicken and mushroom instant pasta". Ramen, noodles and pasta that are not instant are a dish, so one that names a meat is that meat, like "pork belly ramen" or "chicken udon bowl".
+  - Seasonings and flavored snacks, like "rotisserie chicken seasoning" and "bacon flavor crisps".
+  - A meat with another flavor is still that meat: "smoke flavor ham" is "Pork (pig meat)" and "chargrill flavor chicken breast" is "Poultry (Chicken & Turkey)".
+
 - A soup that names a meat, poultry, fish or shellfish is that meat, even when it is cream based: "chicken and rice soup" and "cream of chicken soup" are "Poultry (Chicken & Turkey)", "beef barley soup" is "Beef and Buffalo Meat", any clam chowder is "Fish & Mollusks" and "lobster bisque" is "Shellfish (Shrimp & lobster)". A meatball soup, like Italian wedding, is "Beef and Buffalo Meat".
-  - Broths, stocks, bouillon and soup bases are "No Matches Found", even when they name a meat, like "turkey broth" or "beef soup base".
   - A bean, lentil or split pea soup is "Legumes", even when it names a meat, like "split pea and ham soup". Minestrone is "No Matches Found".
   - Any other soup is "No Matches Found", like "potato soup" or "roasted tomato soup", unless it is milk or cream based: a soup whose name says cream, creamy or bisque, a corn or potato chowder, or a cheese soup like broccoli cheddar is "Milk (Cow's milk)".
 - "Creamer" should be classified as "Milk (Cow's milk)", except when it is non-dairy creamer, where it should be classified as "Oat Milk". Half and half should also be classified as "Milk (Cow's milk)"

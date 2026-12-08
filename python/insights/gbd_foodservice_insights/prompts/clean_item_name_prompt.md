@@ -13,7 +13,10 @@ If you see abbreviations, please guess what they are using the rest of the name 
 - If the product name contains anything you think might refer to a plant-based animal product alternative, such as oat milk, non-dairy creamer, Beyond Burger, then do not remove that information from the claimed name. for example, if you see reference to "creamer non dairy" then do not remove that from the name.
 - If the product name contains any reference to things you might, you suspect are whole grains, nuts and seeds, or legumes, do not remove those from the name.
 
-- If the product is gravy or broth (e.g. "beef gravy 3oz") then answer with only "gravy"
+- If the product is only gravy or broth (e.g. "beef gravy 3oz") then answer with only "gravy". A meat served with gravy or broth, or a gravy with pieces of meat in it, keeps its meat: "pork chop/gravy" is "pork chop with gravy" and "sausage gravy & toast" is "sausage gravy and toast".
+- If the product is a stock, bouillon or base for soups and sauces, keep that word and its meat, like "chicken base" or "beef stock cubes".
+- If a meat is only the product's flavor, keep "flavor" with it: "Chicken Flavour Noodles" is "chicken flavor instant noodles", not "chicken noodles". Keep "seasoning" too, like "rotisserie chicken seasoning".
+- If the product is instant noodles, instant soup or instant pasta, or a brand you know sells them, say "instant" in your answer, like "beef flavor instant ramen" or "chicken and mushroom flavor instant pasta".
 - classify "meat sauce" as "meat (sauce)" and cheese sauce as cheese (sauce)
 - classify steak sauce or seafood sauce as just "sauce" In this specific case it is acceptable to remove the reference to an animal product.
 - If you see "Silk" then it is almond milk, unless it has "soy" or "oat" in the name, in which case it is that.
