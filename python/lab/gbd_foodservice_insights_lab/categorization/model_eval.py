@@ -64,6 +64,16 @@ _MEAT_WORDS: Final = (
     r"chicken|\bchix\b|\bchk\b|\bchkn\b|turkey|beef|\bbf\b|pork|bacon|\bham\b|sausage|\bveal\b"
     r"|lamb|fish|seafood|shrimp|prawn|lobster|crab|clam|tuna|salmon|meatb|meatl|mball"
 )
+# Products whose meat the match prompt assumes when they name none, abbreviations included.
+_DEFAULT_MEAT_PRODUCTS: Final = (
+    r"meatba?l|meatbl|\bmba?ll|\bmtbll?s?\b|meat ?loaf|meatl(?:oa?|f)|mtloaf|italian wedding"
+    r"|sausage|hot ?dog|frankfurter|pepperoni|salami"
+)
+_NAMES_OTHER_MEAT: Final = (
+    r"\b(?:beef|chicken|turkey|lamb|mutton|veal|venison|bison|buffalo|duck|halal|kosher)\b"
+)
+_NAMES_PORK: Final = r"\bpork|\bham\b|bacon|gammon|\bpig\b|non.?halal"
+_NOT_A_MEAT: Final = r"\bvegan\b|vegetarian|plant.?based|meatless|veggie|pizza"
 
 # Kinds of product that take judgment, matched case-insensitively against the product name.
 HARD_SLICES: Final[Mapping[str, str]] = {
@@ -75,16 +85,19 @@ HARD_SLICES: Final[Mapping[str, str]] = {
     # A meat named alongside a flavor, base, gravy or instant noodle: "chicken base" and "beef
     # flavor ramen" are No Matches Found, but "turkey with gravy" and "smoked flavor ham" are meat.
     "meat_flavor": rf"^(?=.*(?:{_FLAVOR_WORDS}))(?=.*(?:{_MEAT_WORDS}))",
+    # A meat loaf, meatball, sausage or the like that names no meat, where the match prompt assumes
+    # its usual meat: Beef for meat loaf and meatballs, Pork for the rest. `PORK_RULE` covers
+    # those that name one.
+    "unnamed_meat": (
+        rf"^(?!.*(?:{_NAMES_OTHER_MEAT}|{_NAMES_PORK}|{_NOT_A_MEAT}))"
+        rf"(?=.*(?:{_DEFAULT_MEAT_PRODUCTS}))"
+    ),
 }
 # A meatball, sausage or the like that names another meat, or Halal or Kosher, and no pork: where
-# the match prompt's default of Pork for these should not apply, and every model has sometimes
+# the match prompt's default meat for these should not apply, and every model has sometimes
 # applied it anyway. Every one is sampled.
 PORK_RULE: Final = "pork_rule"
 _PORK_RULE_PRODUCTS: Final = r"meatball|sausage|hot ?dog|frankfurter|pepperoni|meat ?loaf|salami"
-_NAMES_OTHER_MEAT: Final = (
-    r"\b(?:beef|chicken|turkey|lamb|mutton|veal|venison|bison|buffalo|duck|halal|kosher)\b"
-)
-_NAMES_PORK: Final = r"\bpork|\bham\b|bacon|gammon|\bpig\b|non.?halal"
 SLICES: Final = ("random", *HARD_SLICES, PORK_RULE)
 
 ERROR: Final = "(error)"
