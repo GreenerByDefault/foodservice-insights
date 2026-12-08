@@ -16,10 +16,10 @@ Examples of Legumes include: Beans, lentils, peas of all kinds, green beans, as 
 Examples of Plant-based Meats include: Tofu, tempeh, TVP, Beyond Meat, Impossible Burger, Yves
 
 - A bean burger, like a black bean burger, is "Legumes". A vegetable burger or vegetable cutlet that names no bean is "Plant-based Meats".
-- A vegan or vegetarian dish that names no protein:
-  - If it usually has meat in it, it is "Plant-based Meats". For example, "vegan tikka masala", "vegetarian cottage pie" and "vegan enchiladas".
-  - If its protein is usually a legume, it is "Legumes". For example, "vegan chili" and "falafel wrap".
-  - If it is mostly rice, noodles, pasta or vegetables, it is "No Matches Found". For example, "vegan vegetable paella", "vegan lo mein" and "vegetable stir-fry".
+- When a dish's name says vegan or vegetarian and names no protein, classify it by the protein its vegan version most often has, using what you know of the dish:
+  - Tofu, tempeh or another meat substitute, like soy mince or jackfruit, is "Plant-based Meats". For example, "vegan pad thai" and "vegan green curry".
+  - Beans or lentils are "Legumes". For example, "vegan chili", "vegan burritos" and "dal".
+  - No protein, just rice, noodles, pasta or vegetables, is "No Matches Found". For example, "vegan vegetable paella" and "vegan pasta primavera".
 
 Examples of Yogurt include parfait
 

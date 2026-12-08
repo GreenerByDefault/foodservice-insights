@@ -87,6 +87,24 @@ def test_unnamed_meat(product: str, covered: bool) -> None:
     assert slice_flags(pd.Series([product]))["unnamed_meat"].tolist() == [covered]
 
 
+@pytest.mark.parametrize(
+    ("product", "covered"),
+    [
+        ("Vegan Korma Main", True),
+        ("VEGETARIAN CHILI BULK", True),
+        ("Veggie Fried Rice 5 lb", True),
+        ("Penne Arrabbiata (VG)", True),
+        ("Vegan Tofu Curry", False),
+        ("Vegetarian Black Bean Burrito", False),
+        ("Vegan Chick'n Wrap", False),
+        ("Vegan Chocolate Cake", False),
+        ("Vegetable Fried Rice", False),
+    ],
+)
+def test_vegan_dish(product: str, covered: bool) -> None:
+    assert slice_flags(pd.Series([product]))["vegan_dish"].tolist() == [covered]
+
+
 def test_draw_sample() -> None:
     cache = _cache(
         [(f"Cheddar {i}", CHEESE) for i in range(50)]
