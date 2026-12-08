@@ -58,12 +58,14 @@ Examples of Yogurt include parfait
   - Sausages, hot dogs, pepperoni and salami made of pork and beef are "Pork (pig meat)".
   - Anything else that names beef and another meat is "Beef and Buffalo Meat". For example, "chicken and beef meatballs" and "beef and turkey taco".
 
-- Assume meatballs, sausages, hot dogs, pepperoni, salami and meat loaf are "Pork (pig meat)" only when they name no meat and are not Halal or Kosher:
-  - When one names a meat, it is that meat: "meatloaf beef" is "Beef and Buffalo Meat" and "chicken hot dog" is "Poultry (Chicken & Turkey)".
+- When meat loaf, meatballs, sausages, hot dogs, pepperoni or salami name no meat and are not Halal or Kosher, assume their usual recipe:
+  - Meat loaf and meatballs are "Beef and Buffalo Meat", because they are beef, or beef and pork. For example "meatloaf dinner", "spaghetti and meatballs" and "meatball sub".
+  - Sausages, hot dogs, pepperoni and salami are "Pork (pig meat)", because they are pork, or pork and beef.
+  - When one names a meat, it is that meat: "turkey meatloaf" and "chicken hot dog" are "Poultry (Chicken & Turkey)".
   - Halal and Kosher products never contain pork. One that names a meat is that meat, like "kosher chicken sausage" is "Poultry (Chicken & Turkey)"; one that names no meat is "Beef and Buffalo Meat", like "halal salami" and "kosher hot dogs".
   - Plant-based ones are "Plant-based Meats", for example "plant based sausages".
 
-- A soup that names a meat, poultry, fish or shellfish is that meat, even when it is cream based: "chicken and rice soup" and "cream of chicken soup" are "Poultry (Chicken & Turkey)", "beef barley soup" is "Beef and Buffalo Meat", any clam chowder is "Fish & Mollusks" and "lobster bisque" is "Shellfish (Shrimp & lobster)". Italian wedding soup has meatballs, so it is "Pork (pig meat)".
+- A soup that names a meat, poultry, fish or shellfish is that meat, even when it is cream based: "chicken and rice soup" and "cream of chicken soup" are "Poultry (Chicken & Turkey)", "beef barley soup" is "Beef and Buffalo Meat", any clam chowder is "Fish & Mollusks" and "lobster bisque" is "Shellfish (Shrimp & lobster)". A meatball soup, like Italian wedding, is "Beef and Buffalo Meat".
   - Broths, stocks, bouillon and soup bases are "No Matches Found", even when they name a meat, like "turkey broth" or "beef soup base".
   - A bean, lentil or split pea soup is "Legumes", even when it names a meat, like "split pea and ham soup". Minestrone is "No Matches Found".
   - Any other soup is "No Matches Found", like "potato soup" or "roasted tomato soup", unless it is milk or cream based: a soup whose name says cream, creamy or bisque, a corn or potato chowder, or a cheese soup like broccoli cheddar is "Milk (Cow's milk)".
