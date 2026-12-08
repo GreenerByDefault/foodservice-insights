@@ -68,6 +68,25 @@ def test_meat_flavor(product: str, covered: bool) -> None:
     assert slice_flags(pd.Series([product]))["meat_flavor"].tolist() == [covered]
 
 
+@pytest.mark.parametrize(
+    ("product", "covered"),
+    [
+        ("Meatloaf Slices Frozen", True),
+        ("MTLOAF/GRAVY 3OZ", True),
+        ("MBALL MARINARA SUB", True),
+        ("Pepperoni Sliced Deli", True),
+        ("Turkey Meatloaf Slices", False),
+        ("Halal Salami Sliced", False),
+        ("Pork Sausage Rope Smoked", False),
+        ("Vegan Sausage Links", False),
+        ("Pepperoni Pizza Slice", False),
+        ("Meatless Monday Pasta", False),
+    ],
+)
+def test_unnamed_meat(product: str, covered: bool) -> None:
+    assert slice_flags(pd.Series([product]))["unnamed_meat"].tolist() == [covered]
+
+
 def test_draw_sample() -> None:
     cache = _cache(
         [(f"Cheddar {i}", CHEESE) for i in range(50)]
