@@ -55,6 +55,16 @@ SEED: Final = 20261110
 RANDOM_SIZE: Final = 400
 SLICE_CAP: Final = 100
 
+_FLAVOR_WORDS: Final = (
+    r"\binstant\b|ramen|noodle (?:cup|pot|bowl)|cup noodle|pot noodle|super noodles"
+    r"|pasta.{0,3}n.{0,3} ?sauce|\bbases?\b|bouillon|\bstock\b|\bbroth\b|\bgravy\b|\bgrvy\b"
+    r"|seasoning|flavou?r|\bflavo?r?e?d\b|\bflvr?d?\b"
+)
+_MEAT_WORDS: Final = (
+    r"chicken|\bchix\b|\bchk\b|\bchkn\b|turkey|beef|\bbf\b|pork|bacon|\bham\b|sausage|\bveal\b"
+    r"|lamb|fish|seafood|shrimp|prawn|lobster|crab|clam|tuna|salmon|meatb|meatl|mball"
+)
+
 # Kinds of product that take judgment, matched case-insensitively against the product name.
 HARD_SLICES: Final[Mapping[str, str]] = {
     "kosher_halal": r"\b(?:kosher|halal)\b",
@@ -62,6 +72,9 @@ HARD_SLICES: Final[Mapping[str, str]] = {
     "plant_based": r"\bvegan\b|plant.?based|quorn",
     "soup": r"\bsoups?\b",
     "texture_modified": r"\blevel ?[3-7]\b|pur[eé]e",
+    # A meat named alongside a flavor, base, gravy or instant noodle: "chicken base" and "beef
+    # flavor ramen" are No Matches Found, but "turkey with gravy" and "smoked flavor ham" are meat.
+    "meat_flavor": rf"^(?=.*(?:{_FLAVOR_WORDS}))(?=.*(?:{_MEAT_WORDS}))",
 }
 # A meatball, sausage or the like that names another meat, or Halal or Kosher, and no pork: where
 # the match prompt's default of Pork for these should not apply, and every model has sometimes
@@ -378,8 +391,14 @@ def _read_answers(path: Path) -> pd.DataFrame:
 def _score_run(run_dir: Path) -> Scores:
     """Scores the answers in `run_dir` against the pulled cache, and rewrites its report."""
     sample = _read_text_csv(run_dir / "sample.csv")
+    stored = [name for name in SLICES if name in sample.columns]
     # Not `astype(bool)`, which reads "False" as True.
-    sample[list(SLICES)] = sample[list(SLICES)] == "True"
+    sample[stored] = sample[stored] == "True"
+    # A run from before a slice existed: its products still count in every slice they fall in.
+    flags = slice_flags(sample["product"])
+    sample = sample.assign(**{name: flags[name] for name in SLICES if name not in stored})[
+        ["product", *SLICES]
+    ]
     answers = {
         path.stem: _read_answers(path) for path in sorted((run_dir / "answers").glob("*.csv"))
     }

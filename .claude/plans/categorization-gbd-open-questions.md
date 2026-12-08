@@ -29,8 +29,6 @@ Send them with a note that unspecified non-dairy milk has its own factor (P2).
   names no protein Plant-based Meats, but their F1.12 and P4 make vegan noodles and vegan fried
   rice No Matches Found. The prompt reconciles them: Plant-based Meats only for a dish that
   usually has meat. Confirm; three verified pasta primavera rows are still Plant-based Meats.
-- **Q5. Meat-flavored instant noodles.** Chicken-flavor noodle pots are mostly Poultry, but
-  F1.12 suggests a flavor is not meat. Ask whether they are No Matches Found.
 
 ### How an answer becomes a change
 
@@ -39,18 +37,18 @@ covers. Rows a regex can't pick out go in `sweep.py`'s `NAMED`, under the questi
 
 ## PR 1: Apply GBD's answers to the open questions
 
-1. Check `fixes.sql` has run and `just pull-caches` followed: `reviewed.csv`'s products should
-   all have their `correct_category` in the pulled cache.
-2. Point `sweep.py`'s `CACHE` at the pulled cache, so it emits only new changes.
-3. Add each answer to `sweep.py` and run it:
+1. Check `flavor.sql` has run and `just pull-caches` followed: `reviewed.csv`'s products should
+   all have their `correct_category` in the pulled cache. `sweep.py` reads the pulled cache, so
+   it emits only new changes.
+2. Add each answer to `sweep.py` and run it:
    `uv run python -I python/lab/client_work/gbd_rulings/sweep.py`. Read every row of
    `reviewed.csv`.
-4. Generate the SQL, wrapped per `docs/runbooks/write-to-the-database-by-hand.md`:
+3. Generate the SQL, wrapped per `docs/runbooks/write-to-the-database-by-hand.md`:
    `uv run python -m gbd_foodservice_insights_lab.categorization.model_eval fixes
    python/lab/client_work/gbd_rulings/reviewed.csv`. Run it, then `just pull-caches`.
-5. `score` the latest run in `client_work/model_eval/` to re-baseline, then edit the prompts
+4. `score` the latest run in `client_work/model_eval/` to re-baseline, then edit the prompts
    with generic examples: check none normalizes to a cached product name.
-6. `run --models claude-haiku-5-5 claude-sonnet-5-5` (~$1) and compare against step 5.
+5. `run --models claude-haiku-5-5 claude-sonnet-5-5` (~$1) and compare against step 4.
 
 ## Verification
 
