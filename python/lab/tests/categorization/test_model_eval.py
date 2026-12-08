@@ -52,6 +52,22 @@ def test_pork_rule(product: str, covered: bool) -> None:
     assert slice_flags(pd.Series([product]))[PORK_RULE].tolist() == [covered]
 
 
+@pytest.mark.parametrize(
+    ("product", "covered"),
+    [
+        ("Beef Flavor Ramen Cup", True),
+        ("BASE CHKN LOW SODIUM", True),
+        ("Roast Turkey w/ Grvy", True),
+        ("Smoke Flavored Ham Sliced", True),
+        ("Vegetable Stock", False),
+        ("Strawberry Flavored Yogurt", False),
+        ("Chicken Breast", False),
+    ],
+)
+def test_meat_flavor(product: str, covered: bool) -> None:
+    assert slice_flags(pd.Series([product]))["meat_flavor"].tolist() == [covered]
+
+
 def test_draw_sample() -> None:
     cache = _cache(
         [(f"Cheddar {i}", CHEESE) for i in range(50)]
@@ -283,6 +299,26 @@ def test_score_run_reads_back_what_run_wrote(
     assert (tmp_path / "report.md").read_text() == model_eval.render_report(
         draw_sample(cache), scores
     )
+
+
+def test_score_run_flags_a_slice_added_since_the_run(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    cache_path = tmp_path / "cache.csv"
+    monkeypatch.setattr(product_cache, "categorization_cache_path", lambda: cache_path)
+    cache = _cache([("Chicken Base", NO_MATCH), ("Cheddar", CHEESE)])
+    cache.to_csv(cache_path, index=False)
+    draw_sample(cache).drop(columns="meat_flavor").to_csv(tmp_path / "sample.csv", index=False)
+    (tmp_path / "answers").mkdir()
+    _answers([("Chicken Base", POULTRY, ""), ("Cheddar", CHEESE, "")]).to_csv(
+        tmp_path / "answers" / f"{HAIKU}.csv", index=False
+    )
+
+    scores = model_eval._score_run(tmp_path)
+
+    assert scores.summary[["accuracy_random", "accuracy_meat_flavor"]].to_dict("records") == [
+        {"accuracy_random": 0.5, "accuracy_meat_flavor": 0.0}
+    ]
 
 
 def _reviewed(rows: Sequence[tuple[str, str, str]]) -> pd.DataFrame:
