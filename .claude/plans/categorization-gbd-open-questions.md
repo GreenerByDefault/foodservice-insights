@@ -8,6 +8,10 @@ question covered. Everything that names a product lives in the gitignored
 `python/lab/client_work/gbd_rulings/`: `answers.md` (GBD's answers), `sweep.py`, `reviewed.csv`
 and `fixes.sql`. The repo is public, so this plan holds IDs and rules, never a product name.
 
+Weigh GBD's answers and labels as weak evidence. Their answers were quick, and their labels
+largely follow an earlier AI-written prompt. Decide by what the food usually is, and ask GBD only
+what they know and we can't, such as what their clients' suppliers sell.
+
 ## Decisions
 
 ### Questions for GBD

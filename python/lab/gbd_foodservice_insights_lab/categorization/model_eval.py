@@ -105,9 +105,9 @@ HARD_SLICES: Final[Mapping[str, str]] = {
         rf"^(?!.*(?:{_NAMES_OTHER_MEAT}|{_NAMES_PORK}|{_NOT_A_MEAT}))"
         rf"(?=.*(?:{_DEFAULT_MEAT_PRODUCTS}))"
     ),
-    # A vegan or vegetarian dish that names no protein, which the match prompt splits three ways:
-    # "vegan tikka masala" is Plant-based Meats, "vegan chili" Legumes, "vegan lo mein" No Matches
-    # Found.
+    # A vegan or vegetarian dish that names no protein, which the match prompt classifies by the
+    # protein its vegan version most often has: "vegan pad thai" is Plant-based Meats, "vegan
+    # burritos" Legumes, "vegan pasta primavera" No Matches Found.
     "vegan_dish": (
         rf"^(?!.*(?:{_NAMES_A_PROTEIN}))(?=.*(?:{_VEGAN_WORDS}))(?=.*(?:{_DISH_WORDS}))"
     ),
