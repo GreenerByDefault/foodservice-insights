@@ -126,6 +126,23 @@ def test_dairy_alternative(product: str, covered: bool) -> None:
     assert slice_flags(pd.Series([product]))["dairy_alternative"].tolist() == [covered]
 
 
+@pytest.mark.parametrize(
+    ("product", "covered"),
+    [
+        ("Bread WG Sliced", True),
+        ("Whole Wheat Penne", True),
+        ("Rolled Oats 25 lb", True),
+        ("Cookie Oatmeal Raisin", True),
+        ("Crackers Wholegrain", True),
+        ("Oat Milk Barista", False),
+        ("White Rice Long Grain", False),
+        ("Brownie Fudge", False),
+    ],
+)
+def test_whole_grain(product: str, covered: bool) -> None:
+    assert slice_flags(pd.Series([product]))["whole_grain"].tolist() == [covered]
+
+
 def test_draw_sample() -> None:
     cache = _cache(
         [(f"Cheddar {i}", CHEESE) for i in range(50)]
@@ -377,6 +394,84 @@ def test_score_run_flags_a_slice_added_since_the_run(
     assert scores.summary[["accuracy_random", "accuracy_meat_flavor"]].to_dict("records") == [
         {"accuracy_random": 0.5, "accuracy_meat_flavor": 0.0}
     ]
+
+
+def test_compare_runs() -> None:
+    cache = _cache(
+        [("Beef sausages", PORK), ("Cheddar", CHEESE), ("Ham", PORK), ("Whole Milk", MILK)]
+    )
+    before = model_eval.Run(
+        draw_sample(cache.loc[cache["product"] != "Whole Milk"]),
+        {
+            HAIKU: _answers(
+                [("Beef sausages", BEEF, ""), ("Cheddar", CHEESE, ""), ("Ham", PORK, "")]
+            ),
+            # Asked in one run only, so left out.
+            SONNET: _answers(
+                [("Beef sausages", PORK, ""), ("Cheddar", CHEESE, ""), ("Ham", PORK, "")]
+            ),
+        },
+    )
+    after = model_eval.Run(
+        draw_sample(cache),
+        {
+            HAIKU: _answers(
+                [
+                    ("Beef sausages", PORK, ""),
+                    ("Cheddar", "Dairy", ""),
+                    ("Ham", PORK, ""),
+                    # Not sampled before, so left out.
+                    ("Whole Milk", NO_MATCH, ""),
+                ]
+            )
+        },
+    )
+
+    comparison = model_eval.compare_runs(before, after, cache)
+
+    summary = comparison.summary.set_index("slice")
+    assert summary.loc[["all", "meatball_sausage", "soup"]].to_dict("index") == {
+        "all": {"model": HAIKU, "products": 3, "fixed": 1, "broken": 1},
+        "meatball_sausage": {"model": HAIKU, "products": 1, "fixed": 1, "broken": 0},
+        "soup": {"model": HAIKU, "products": 0, "fixed": 0, "broken": 0},
+    }
+    assert comparison.changes.to_dict("records") == [
+        {
+            "model": HAIKU,
+            "product": "Cheddar",
+            "slices": "random",
+            "cache_category": CHEESE,
+            "before": CHEESE,
+            "after": "off-list: Dairy",
+            "cleaned_before": "cheddar",
+            "cleaned_after": "cheddar",
+        },
+        {
+            "model": HAIKU,
+            "product": "Beef sausages",
+            "slices": "random, meatball_sausage, pork_rule",
+            "cache_category": PORK,
+            "before": BEEF,
+            "after": PORK,
+            "cleaned_before": "beef sausages",
+            "cleaned_after": "beef sausages",
+        },
+    ]
+    # Two flips either way are within noise: 2 × √2 rounds to 3.
+    assert f"| {HAIKU} | all | 3 | 1 | 1 | +0 | ±3 |" in model_eval.render_comparison(comparison)
+    assert "| soup |" not in model_eval.render_comparison(comparison)
+
+
+def test_compare_runs_refuses_runs_with_no_model_in_common() -> None:
+    cache = _cache([("Cheddar", CHEESE)])
+    sample = draw_sample(cache)
+
+    with pytest.raises(ValueError, match="no model in common"):
+        model_eval.compare_runs(
+            model_eval.Run(sample, {HAIKU: _answers([("Cheddar", CHEESE, "")])}),
+            model_eval.Run(sample, {SONNET: _answers([("Cheddar", CHEESE, "")])}),
+            cache,
+        )
 
 
 def _reviewed(rows: Sequence[tuple[str, str, str]]) -> pd.DataFrame:
