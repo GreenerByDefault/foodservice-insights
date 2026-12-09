@@ -92,13 +92,14 @@ def test_from_frame_indexes_only_unanimous_real_categories():
                 ("c", POULTRY, "mystery"),
                 ("d", BEEF, "mystery"),
                 ("e", "No Matches Found", "plate"),
-                ("f", "No Matches Found", "chicken breast"),
-                ("g", BEEF, ""),
+                ("f", "No Matches Found", "sauce"),
+                ("g", "Cream", "sauce"),
+                ("h", BEEF, ""),
             ]
         )
     )
 
-    # "No Matches Found" is neither reused nor a vote against a real category.
+    # "No Matches Found" is never reused, but it does vote against a real category.
     assert result.cleaned_name_index == {"chicken breast": POULTRY}
 
 

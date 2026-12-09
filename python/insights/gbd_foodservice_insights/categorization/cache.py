@@ -46,9 +46,9 @@ def unanimous_index(
     Build a ``{normalized key_col -> value}`` map, keeping only keys whose rows
     all agree on a single value (reuse only when unanimous).
 
-    Rows with a NaN key/value or an empty normalized key are ignored.  Callers
-    are responsible for pre-filtering ``value_col`` to the values eligible for
-    reuse (e.g. canonical categories only, never "No Matches Found").
+    Rows with a NaN key/value or an empty normalized key are ignored.  A caller
+    that must not reuse some value, like "No Matches Found", drops it from the
+    result rather than the input, so that it still votes.
     """
     if df.empty:
         return {}
@@ -166,9 +166,13 @@ def _warn_dropped(mask: pd.Series, reason: str) -> None:
 
 
 def _build_cleaned_name_index(products: pd.DataFrame) -> dict[str, str]:
-    # "No Matches Found" is excluded before the unanimity check, so it never blocks a real
-    # category and is never reused.
-    eligible = products.loc[products["category"] != NO_MATCHES_FOUND]
-    index = unanimous_index(eligible, key_col="cleaned_item_names", value_col="category")
+    # "No Matches Found" votes in the unanimity check but is never reused. Cleaned names are
+    # lossy: an earlier prompt cleaned a ranch dressing to "sauce" and a cream of tomato soup to
+    # "tomato soup", so a lone real category among many "No Matches Found" rows is usually such
+    # a row. Leaving "No Matches Found" out of the check handed that one row's category, without
+    # review, to every new product with the name. Measured leave-one-out over the cache in
+    # December 2026, voting cut wrong reuses from 661 of 5,966 hits to 59 of 4,881.
+    unanimous = unanimous_index(products, key_col="cleaned_item_names", value_col="category")
+    index = {key: category for key, category in unanimous.items() if category != NO_MATCHES_FOUND}
     logger.info("Built cleaned-name reuse index with %d entries.", len(index))
     return index
