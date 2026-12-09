@@ -41,7 +41,8 @@ PLATE caps reports per user and per organization. Superadmins are exempt, and th
 not count toward the organization's cap
 ([`requirements.md` § Abuse limits](../../docs/requirements.md#abuse-limits)).
 
-**Open:** which one a client's analysis should default to.
+A client's analysis runs in the lab. PLATE is a second opinion: run the same file through it to
+stress-test the lab's results and catch discrepancies.
 
 ## Working on a client
 
@@ -53,7 +54,9 @@ unless `CLIENT_DATA_FOLDER` in `.env` says otherwise. Steps 1 and 2 have nothing
 client, so they run from `runscripts/`; each step 0.5 launches step 1.
 
 Run each copied runscript cell by cell from its folder, with the repo's `.venv` as the kernel.
-`just sync` installs `ipykernel` there, and the `.py` runscripts mark cells with `# %%`.
+`just sync` installs `ipykernel` there, and the `.py` runscripts mark cells with `# %%`. An agent
+runs a whole notebook with `uv run jupyter execute --inplace <notebook>`, which saves its outputs
+into the file.
 
 The kernel holds whatever lab code it imported, and step 1.5 runs step 2 in that kernel. After
 editing lab code, restart the kernel, or run `%load_ext autoreload` and `%autoreload 2` first.
