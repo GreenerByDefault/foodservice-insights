@@ -32,6 +32,8 @@ Examples of Yogurt include parfait
 - If something contains a meat term alongside "meatless" or "vegan" or "plant-based" then classify it as "Plant-based Meats". For example "pork sub meatless" is not "Pork (pig meat)", it is "Plant-based Meats". However "apple crumble (vegan)" would not be "Plant-based Meats" because "apple crumble" is not a meat.
 
 - non-dairy milks that are not specifically named should be classified as "Unspecified non dairy milk"
+- A vegan or dairy-free ice cream or gelato is the plant milk it is made from: "oat milk gelato" is "Oat Milk", "vegan cashew or coconut milk ice cream" is "Almond/Coconut Milk", and "dairy-free vanilla ice cream", which names no plant milk, is "Unspecified non dairy milk". Any other ice cream or frozen dessert is "Ice Cream", even one flavored with nuts or coconut, like "almond ice cream bar", unless it is a fruit ice, like sorbet, an ice pop or a frozen fruit bar.
+- Vegan butter, sour cream and whipping cream are "No Matches Found".
 
 - "Liquid Eggs" only covers where eggs are used as an ingredient.
 - Scrambled eggs should be classified as "Shelled Eggs".
