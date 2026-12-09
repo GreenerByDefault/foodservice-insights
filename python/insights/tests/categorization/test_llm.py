@@ -219,7 +219,7 @@ def test_clean_product_name_strips_pack_counts_and_lowercases() -> None:
 
     assert client.clean_product_name("CHEDDAR (12) .5 2.5 5.LB") == "cheddar cheese"
     assert fake.requests[0]["messages"] == [
-        {"role": "user", "content": "classify CHEDDAR  .5 2.5 5LB according to your instructions"}
+        {"role": "user", "content": "Product name: CHEDDAR  .5 2.5 5LB"}
     ]
 
 
