@@ -50,7 +50,7 @@ catalog:
   kysely: ^0.29.9
   pg: ^8.23.1
   '@types/pg': ^8.23.1
-  kanel: ^4.0.5
+  kanel: ^4.0.6
   kanel-kysely: ^4.0.1
   # Only here because kanel peer-depends on it to format its output. We format with
   # Biome; `pnpm db:gen-types` re-formats the generated files after kanel runs.
