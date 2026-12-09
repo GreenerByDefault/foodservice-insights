@@ -18,6 +18,11 @@ The cache is not perfect gold, so a disagreement is not always the model's error
 `score` re-scores the answers already in DIR against the re-pulled cache, so adjudicating costs
 nothing; it rewrites only `report.md`. Every other file in DIR names products, so DIR is under the
 gitignored `client_work/`; only `report.md`, which holds aggregate numbers alone, belongs in a PR.
+
+Claude's answers vary between runs of the same prompt, so to judge a prompt change, run before and
+after it and compare the two runs product by product:
+
+    uv run python -m gbd_foodservice_insights_lab.categorization.model_eval compare BEFORE AFTER
 """
 
 import argparse
@@ -94,6 +99,10 @@ _DAIRY_WORDS: Final = (
 )
 _PLANT_MILK_WORDS: Final = r"\boat|almond|coconut|\bsoya?\b|cashew"
 _FROZEN_OR_SPREAD_WORDS: Final = r"ice cream|gelato|frozen dessert|creamer|\bwhip|\bbutter\b"
+_WHOLE_GRAIN_WORDS: Final = (
+    r"\bwg\b|\bww\b|whole ?grain|whole ?wheat|wholemeal|multi.?grain|brown rice|\bbran\b"
+    r"|\boat(?:s|meal)?\b(?!.*milk)|quinoa|barley|bulgur|farro|cous ?cous|granola|muesli"
+)
 
 # Kinds of product that take judgment, matched case-insensitively against the product name.
 HARD_SLICES: Final[Mapping[str, str]] = {
@@ -126,6 +135,10 @@ HARD_SLICES: Final[Mapping[str, str]] = {
         rf"^(?=.*(?:{_NON_DAIRY_WORDS}))(?=.*(?:{_DAIRY_WORDS}))"
         rf"|^(?=.*(?:{_PLANT_MILK_WORDS}))(?=.*(?:{_FROZEN_OR_SPREAD_WORDS}))|sorbet"
     ),
+    # A product made with whole grain, where the match prompt tells a staple, like whole wheat
+    # bread or brown rice, which is Whole Grains, from a sweet or a snack, like a whole grain
+    # cookie or cracker, which is No Matches Found.
+    "whole_grain": _WHOLE_GRAIN_WORDS,
 }
 # A meatball, sausage or the like that names another meat, or Halal or Kosher, and no pork: where
 # the match prompt's default meat for these should not apply, and every model has sometimes
@@ -259,6 +272,18 @@ def _judge(answers: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def _in_order(answers: pd.DataFrame, products: pd.Series) -> pd.DataFrame:
+    return answers.set_index("product").loc[products].reset_index()
+
+
+def _slice_names(sample: pd.DataFrame) -> pd.Series:
+    return (
+        sample[list(SLICES)]
+        .apply(lambda flags: ", ".join(flags.index[flags]), axis="columns")
+        .rename("slices")
+    )
+
+
 @dataclass(frozen=True)
 class Scores:
     summary: pd.DataFrame  # a row per model
@@ -281,7 +306,7 @@ def score(sample: pd.DataFrame, answers: Mapping[str, pd.DataFrame], cache: pd.D
     for model, frame in answers.items():
         if sorted(frame["product"]) != sorted(truth["product"]):
             raise ValueError(f"{model}'s answers are not for the sampled products")
-        frame = frame.set_index("product").loc[truth["product"]].reset_index()
+        frame = _in_order(frame, truth["product"])
         judged = _judge(frame)
         predicted = judged["predicted"]
         correct = predicted == truth["category"]
@@ -324,9 +349,7 @@ def score(sample: pd.DataFrame, answers: Mapping[str, pd.DataFrame], cache: pd.D
     disagreements = pd.concat(
         [
             truth["product"],
-            truth[list(SLICES)]
-            .apply(lambda flags: ", ".join(flags.index[flags]), axis="columns")
-            .rename("slices"),
+            _slice_names(truth),
             truth["category"].rename("cache_category"),
             shown_frame,
         ],
@@ -389,6 +412,94 @@ def render_report(sample: pd.DataFrame, scores: Scores) -> str:
     )
 
 
+@dataclass(frozen=True)
+class Run:
+    sample: pd.DataFrame  # `draw_sample`'s frame
+    answers: Mapping[str, pd.DataFrame]  # a model to `answer_all`'s frame for `sample`
+
+
+@dataclass(frozen=True)
+class Comparison:
+    summary: pd.DataFrame  # model, slice, products, fixed, broken
+    changes: pd.DataFrame  # a row per model and product whose answer changed, for a reviewer
+
+
+def compare_runs(before: Run, after: Run, cache: pd.DataFrame) -> Comparison:
+    """Each model both runs asked, on the products both sampled, scored against the category
+    `cache` has for each now. A product counts in the slices `after` gives it."""
+    models = sorted(before.answers.keys() & after.answers.keys())
+    if not models:
+        raise ValueError("The two runs asked no model in common")
+    shared = after.sample.loc[after.sample["product"].isin(before.sample["product"])]
+    truth = shared.merge(cache[["product", "category"]], on="product", how="left", validate="1:1")
+    missing = int(truth["category"].isna().sum())
+    if missing:
+        raise ValueError(f"{missing} sampled products are no longer in the cache")
+    slices = {"all": pd.Series(True, index=truth.index), **{name: truth[name] for name in SLICES}}
+
+    summaries = []
+    changes = []
+    for model in models:
+        old_answers = _in_order(before.answers[model], truth["product"])
+        new_answers = _in_order(after.answers[model], truth["product"])
+        old, new = _judge(old_answers), _judge(new_answers)
+        was_right = old["predicted"] == truth["category"]
+        is_right = new["predicted"] == truth["category"]
+        summaries += [
+            {
+                "model": model,
+                "slice": name,
+                "products": int(in_slice.sum()),
+                "fixed": int((in_slice & ~was_right & is_right).sum()),
+                "broken": int((in_slice & was_right & ~is_right).sum()),
+            }
+            for name, in_slice in slices.items()
+        ]
+        changes.append(
+            pd.DataFrame(
+                {
+                    "model": model,
+                    "product": truth["product"],
+                    "slices": _slice_names(truth),
+                    "cache_category": truth["category"],
+                    "before": old["shown"],
+                    "after": new["shown"],
+                    "cleaned_before": old_answers["cleaned_name"],
+                    "cleaned_after": new_answers["cleaned_name"],
+                }
+            ).loc[old["shown"] != new["shown"]]
+        )
+    return Comparison(
+        summary=pd.DataFrame(summaries),
+        changes=pd.concat(changes, ignore_index=True)
+        .sort_values(["model", "slices", "product"])
+        .reset_index(drop=True),
+    )
+
+
+def render_comparison(comparison: Comparison) -> str:
+    """Aggregate numbers alone, with no product named, so it can go in a PR."""
+    summary = comparison.summary.loc[comparison.summary["products"] > 0]
+    flips = summary["fixed"] + summary["broken"]
+    table = summary.assign(
+        net=(summary["fixed"] - summary["broken"]).map("{:+d}".format),
+        # McNemar's test at about 95%: were the flips run-to-run variation alone, fixed and
+        # broken would be equally likely, and their difference within two standard deviations.
+        noise=(2 * flips**0.5).map("±{:.0f}".format),
+    )
+    return (
+        "\n\n".join(
+            [
+                "# Model eval: before and after",
+                "The products both runs sampled, scored against the verified cache. A net change "
+                "within the noise column could be run-to-run variation alone.",
+                _markdown_table(table),
+            ]
+        )
+        + "\n"
+    )
+
+
 def fixes_sql(reviewed: pd.DataFrame) -> str:
     """One UPDATE, for Supabase Studio's SQL editor, of every row whose `correct_category` a
     reviewer filled with something other than its `cache_category`."""
@@ -435,8 +546,7 @@ def _read_answers(path: Path) -> pd.DataFrame:
     return _read_text_csv(path).astype(dict.fromkeys(counts, int))
 
 
-def _score_run(run_dir: Path) -> Scores:
-    """Scores the answers in `run_dir` against the pulled cache, and rewrites its report."""
+def _read_run(run_dir: Path) -> Run:
     sample = _read_text_csv(run_dir / "sample.csv")
     stored = [name for name in SLICES if name in sample.columns]
     # Not `astype(bool)`, which reads "False" as True.
@@ -449,11 +559,27 @@ def _score_run(run_dir: Path) -> Scores:
     answers = {
         path.stem: _read_answers(path) for path in sorted((run_dir / "answers").glob("*.csv"))
     }
-    scores = score(sample, answers, read_categorization_cache_csv())
-    report = render_report(sample, scores)
+    return Run(sample, answers)
+
+
+def _score_run(run_dir: Path) -> Scores:
+    """Scores the answers in `run_dir` against the pulled cache, and rewrites its report."""
+    run = _read_run(run_dir)
+    scores = score(run.sample, run.answers, read_categorization_cache_csv())
+    report = render_report(run.sample, scores)
     (run_dir / "report.md").write_text(report)
     print(report)
     return scores
+
+
+def _compare_runs(before_dir: Path, after_dir: Path) -> None:
+    comparison = compare_runs(
+        _read_run(before_dir), _read_run(after_dir), read_categorization_cache_csv()
+    )
+    changes_path = after_dir / f"changes-from-{before_dir.name}.csv"
+    comparison.changes.to_csv(changes_path, index=False)
+    print(render_comparison(comparison))
+    logger.info("%d changed answers are in %s.", len(comparison.changes), changes_path)
 
 
 def _run(models: Sequence[str], concurrency: int) -> None:
@@ -496,6 +622,9 @@ def main() -> None:
     rescore.add_argument("run_dir", type=Path)
     fixes = commands.add_parser("fixes", help="Print SQL applying a reviewed disagreements.csv.")
     fixes.add_argument("reviewed_csv", type=Path)
+    compare = commands.add_parser("compare", help="Compare two runs product by product.")
+    compare.add_argument("before_dir", type=Path)
+    compare.add_argument("after_dir", type=Path)
     args = parser.parse_args()
 
     load_dotenv(find_dotenv(usecwd=True))
@@ -506,6 +635,8 @@ def main() -> None:
             _score_run(args.run_dir)
         case "fixes":
             print(fixes_sql(_read_text_csv(args.reviewed_csv)), end="")
+        case "compare":
+            _compare_runs(args.before_dir, args.after_dir)
 
 
 if __name__ == "__main__":
