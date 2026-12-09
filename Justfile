@@ -3,6 +3,8 @@
 # Recipe names mirror the pnpm scripts in `package.json` so the two stacks feel the same, and
 # CI runs these recipes rather than its own copy of the commands.
 
+pdf_screenshots := "python/insights/tests/report/pdf/__screenshots__"
+
 # List the recipes.
 default:
     @just --list --unsorted
@@ -31,6 +33,13 @@ check:
 # Test everything we ship.
 test:
     uv run pytest -n auto python/insights python/worker_child scripts
+
+# Rewrite the PDF screenshots after an intended change, then shrink the ones that changed.
+screenshots-update:
+    UPDATE_SCREENSHOTS=1 uv run pytest python/insights/tests/report/pdf/test_screenshots.py
+    { git diff -z --name-only --diff-filter=d HEAD -- {{pdf_screenshots}}; \
+      git ls-files -z --others --exclude-standard -- {{pdf_screenshots}}; } \
+      | xargs -0 -r oxipng --opt max --strip safe
 
 # Test the lab, which ships nothing.
 test-lab:

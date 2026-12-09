@@ -258,6 +258,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-python
       - run: just test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: pdf-screenshot-diffs
+        if: failure()
+        with:
+          name: pdf-screenshot-diffs
+          path: python/insights/test-results/pdf-screenshots/
+          retention-days: 7
+          if-no-files-found: ignore
+      - if: failure() && steps.pdf-screenshot-diffs.outputs.artifact-id != ''
+        run: |
+          msg='PDF pages differ from their screenshots; the `pdf-screenshot-diffs` artifact has '
+          msg+='each page'"'"'s actual, expected and diff images. If the change was intended, run '
+          msg+='`just screenshots-update` and commit python/insights/tests/report/pdf/__screenshots__.'
+          echo "::notice::$msg"
 
   py-lab:
     name: 'Python: lab lint + tests'

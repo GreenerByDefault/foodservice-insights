@@ -27,6 +27,9 @@ touched the lab; without `TEST_DB=1`, the lab's database tests skip.
 - **Plain pandas is fine, but nothing per row or per pair of products in Python.** An upload can
   reach `MAX_DATA_ROWS` (`apps/web/src/lib/reports/limits.ts`) and tens of thousands of distinct
   products. Short of that, do not optimize without a measurement.
+- **A change to the PDF commits its updated screenshots.** Open each changed PNG under
+  `python/insights/tests/report/pdf/__screenshots__/` and describe what changed in the PR
+  description. Never run `just screenshots-update` only to turn the test green.
 - **Pipeline code takes an `LlmClient`** (`categorization/llm.py`), never a provider's SDK client.
   Tests use `testing.KeywordLlmClient`, never the network.
 
