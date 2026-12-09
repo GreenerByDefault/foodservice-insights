@@ -1,51 +1,62 @@
 version: 2
 
+# One PR per ecosystem for every minor and patch update. Ungrouped updates each rewrite the
+# same lockfile, so merging one puts the rest into conflict and Dependabot reopens them all.
+# A major update gets its own PR, since it is the kind that needs code changes.
+#
+# The cooldown waits out the window in which a compromised or broken release is usually
+# caught and yanked. It does not delay security updates.
+
 updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
     groups:
+      # Listed first because Dependabot puts a dependency in the first group it matches.
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      # A major update of these packages must move together, or the install breaks.
       vitest:
-        patterns:
-          - "vitest*"
-          - "@vitest/*"
+        patterns: ["vitest*", "@vitest/*"]
       playwright:
-        patterns:
-          - "playwright*"
-          - "@playwright/*"
+        patterns: ["playwright*", "@playwright/*"]
       svelte:
-        patterns:
-          - "svelte*"
-          - "@sveltejs/*"
+        patterns: ["svelte*", "@sveltejs/*"]
       database:
-        patterns:
-          - "kysely"
-          - "kanel*"
-          - "pg"
-          - "@types/pg"
-      # Group other non-major deps to cut down on PR noise.
-      dev-dependencies:
-        update-types:
-          - "minor"
-          - "patch"
+        patterns: ["kysely", "kanel*", "pg", "@types/pg"]
 
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+    groups:
+      python-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "docker"
-    directories: ["/apps/worker", "/apps/web", "/python/insights/tests/report/pdf"]
+    directories: ["/apps/worker", "/apps/web"]
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ["*"]
 
   - package-ecosystem: "github-actions"
     # "/" alone covers only .github/workflows, not the composite actions they call.
     directories: ["/", "/.github/actions/*"]
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
