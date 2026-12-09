@@ -41,7 +41,8 @@ PLATE caps reports per user and per organization. Superadmins are exempt, and th
 not count toward the organization's cap
 ([`requirements.md` § Abuse limits](../../docs/requirements.md#abuse-limits)).
 
-**Open:** which one a client's analysis should default to.
+A client's analysis runs in the lab. PLATE is a second opinion: run the same file through it to
+stress-test the lab's results and catch discrepancies.
 
 ## Working on a client
 
