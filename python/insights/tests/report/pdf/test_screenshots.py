@@ -2,17 +2,19 @@
 the report and shows a reviewer each changed page as an image diff.
 
 Pages are rasterized from their matplotlib figures with Agg, not from the PDF: that needs no PDF
-renderer, and matplotlib already tests its own PDF backend.
+renderer, and matplotlib already tests its own PDF backend. Agg's pixels differ by platform, so
+this runs only in `screenshots.Dockerfile`'s image, through `just test-screenshots`.
 
 Concurrency: other sessions may run this test in the same checkout at the same time. So the
 actual pages go to this test's own `tmp_path`, a failure's images go to a fresh directory under
 `test-results/pdf-screenshots/`, and `UPDATE_SCREENSHOTS=1` replaces each PNG atomically and only
-when its pixels changed, which also leaves oxipng's smaller encoding of an unchanged page alone.
+when its pixels changed.
 """
 
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import time
 import unicodedata
@@ -31,10 +33,16 @@ from matplotlib.figure import Figure
 from matplotlib.testing.compare import compare_images
 from matplotlib.testing.exceptions import ImageComparisonFailure
 
+REPO_ROOT = Path(__file__).parents[5]
 SCREENSHOTS_DIR = Path(__file__).parent / "__screenshots__"
 RESULTS_DIR = Path(__file__).parents[3] / "test-results" / "pdf-screenshots"
 # A letter page at 850×1100.
 DPI = 100
+
+pytestmark = pytest.mark.skipif(
+    not os.environ.get("PDF_SCREENSHOTS_CONTAINER"),
+    reason="renders only in the pinned container: run `just test-screenshots`",
+)
 
 
 def _page_title(figure: Figure) -> str:
@@ -98,13 +106,15 @@ def _replace_atomically(source: Path, target: Path) -> None:
 
 
 def _update_screenshots(actual_dir: Path, problems: dict[str, str]) -> None:
+    changed = [actual_dir / name for name in problems if (actual_dir / name).exists()]
+    stale = [SCREENSHOTS_DIR / name for name in problems if not (actual_dir / name).exists()]
+    if changed:
+        subprocess.run(["oxipng", "--opt", "max", "--strip", "safe", *changed], check=True)
     SCREENSHOTS_DIR.mkdir(exist_ok=True)
-    for name in problems:
-        actual = actual_dir / name
-        if actual.exists():
-            _replace_atomically(actual, SCREENSHOTS_DIR / name)
-        else:
-            (SCREENSHOTS_DIR / name).unlink(missing_ok=True)
+    for actual in changed:
+        _replace_atomically(actual, SCREENSHOTS_DIR / actual.name)
+    for path in stale:
+        path.unlink(missing_ok=True)
 
 
 def _save_results(actual_dir: Path, problems: dict[str, str]) -> Path:
@@ -144,8 +154,8 @@ def test_every_pdf_page_matches_its_screenshot(
         run_dir = _save_results(actual_dir, problems)
         listing = "\n".join(f"  {name}: {problem}" for name, problem in problems.items())
         pytest.fail(
-            f"PDF pages differ from {SCREENSHOTS_DIR}:\n{listing}\n"
-            f"Actual, expected and diff images are in {run_dir}.\n"
+            f"PDF pages differ from {SCREENSHOTS_DIR.relative_to(REPO_ROOT)}:\n{listing}\n"
+            f"Actual, expected and diff images are in {run_dir.relative_to(REPO_ROOT)}.\n"
             "If the change was intended, run `just screenshots-update`, open each changed PNG, "
             "and describe what changed in the PR.",
             pytrace=False,

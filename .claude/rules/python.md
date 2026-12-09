@@ -15,7 +15,8 @@ TypeScript side applies. [`python/README.md`](../../python/README.md) covers wha
 things go.
 
 Verify a change with `just lint && just check && just test`, plus `TEST_DB=1 just test-lab` if you
-touched the lab; without `TEST_DB=1`, the lab's database tests skip.
+touched the lab; without `TEST_DB=1`, the lab's database tests skip. Add `just test-screenshots` if
+the change can reach the customer's PDF.
 
 - **Never add a `[tool.ruff]` section to a package's `pyproject.toml`.** The root one says why.
 - **Read packaged assets from `PACKAGE_DIR`**, and keep them inside the package directory.

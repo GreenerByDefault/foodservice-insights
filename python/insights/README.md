@@ -33,5 +33,6 @@ manifest, the run log) — see [`python/lab/README.md` § The pipeline](../lab/R
 of the customer's PDF, so a PR that changes the PDF shows each changed page as an image diff, and
 an unintended change fails `just test`. It doubles as a gallery of the report.
 
-After an intended change, run `just screenshots-update` from the repo root and commit the result.
-It needs `oxipng` to shrink the PNGs (`brew install oxipng` or `cargo install oxipng`).
+`just test` skips them, since pixels differ by platform: `just test-screenshots` compares them in
+a pinned Linux container, so it needs Docker. After an intended change, run
+`just screenshots-update` and commit the result.

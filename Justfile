@@ -3,8 +3,6 @@
 # Recipe names mirror the pnpm scripts in `package.json` so the two stacks feel the same, and
 # CI runs these recipes rather than its own copy of the commands.
 
-pdf_screenshots := "python/insights/tests/report/pdf/__screenshots__"
-
 # List the recipes.
 default:
     @just --list --unsorted
@@ -34,12 +32,26 @@ check:
 test:
     uv run pytest -n auto python/insights python/worker_child scripts
 
-# Rewrite the PDF screenshots after an intended change, then shrink the ones that changed.
-screenshots-update:
-    UPDATE_SCREENSHOTS=1 uv run pytest python/insights/tests/report/pdf/test_screenshots.py
-    { git diff -z --name-only --diff-filter=d HEAD -- {{pdf_screenshots}}; \
-      git ls-files -z --others --exclude-standard -- {{pdf_screenshots}}; } \
-      | xargs -0 -r oxipng --opt max --strip safe
+# Compare every page of the customer's PDF with its screenshot. Needs Docker.
+test-screenshots: (_pdf-screenshots)
+
+# Rewrite the PDF screenshots after an intended change. Needs Docker.
+screenshots-update: (_pdf-screenshots "-e" "UPDATE_SCREENSHOTS=1")
+
+# Pixels differ by platform, so the test runs in one pinned image; see its Dockerfile's header.
+#
+# Untagged and run by id, for concurrent runs across worktrees: retagging frees the image a tag
+# named before, even mid-run. Without provenance, a rebuild of unchanged inputs keeps its id, so
+# each version of the inputs leaves one untagged image, which `docker image prune` clears.
+[private]
+_pdf-screenshots *docker_args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    image=$(docker build --quiet --provenance=false --platform linux/arm64 \
+        --file python/insights/tests/report/pdf/screenshots.Dockerfile .)
+    docker run --rm --platform linux/arm64 --user "$(id -u):$(id -g)" \
+        --volume "$PWD:/src" {{docker_args}} "$image" \
+        python -m pytest -p no:cacheprovider python/insights/tests/report/pdf/test_screenshots.py
 
 # Test the lab, which ships nothing.
 test-lab:

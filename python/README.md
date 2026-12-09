@@ -40,6 +40,7 @@ Run these from anywhere in the repo.
 | `just fmt` | Ruff, applying fixes; `nbstripout`, stripping notebook outputs |
 | `just check` | ty: typechecking |
 | `just test` | Tests for the two packages we ship, and for `scripts/ci/` |
+| `just test-screenshots` | The customer's PDF, page by page, against committed PNGs; needs Docker — see [`insights/README.md` § Screenshots](insights/README.md#screenshots) |
 | `just test-lab` | Tests for the lab |
 
 For anything one-off, prefix it with `uv run`: `uv run python`, `uv run pytest -k categorize -x`.
