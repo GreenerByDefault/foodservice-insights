@@ -29,10 +29,7 @@ const currentSection = $derived(
     <a
       href={section.href}
       aria-current={section === currentSection ? 'page' : undefined}
-      class="-mb-px border-b-2 border-transparent px-3 py-2 font-medium text-muted-foreground
-        transition-colors hover:text-foreground focus-visible:outline-2
-        focus-visible:outline-offset-2 focus-visible:outline-ring
-        aria-[current=page]:border-primary aria-[current=page]:text-foreground"
+      class="-mb-px border-b-2 border-transparent px-3 py-2 font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:border-primary aria-[current=page]:text-foreground"
     >
       {section.label}
     </a>
