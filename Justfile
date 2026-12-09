@@ -48,7 +48,7 @@ _pdf-screenshots *docker_args:
     #!/usr/bin/env bash
     set -euo pipefail
     image=$(docker build --quiet --provenance=false --platform linux/arm64 \
-        --file python/insights/tests/report/pdf/screenshots.Dockerfile .)
+        --file python/insights/tests/report/pdf/Dockerfile .)
     docker run --rm --platform linux/arm64 --user "$(id -u):$(id -g)" \
         --volume "$PWD:/src" {{docker_args}} "$image" \
         python -m pytest -p no:cacheprovider python/insights/tests/report/pdf/test_screenshots.py

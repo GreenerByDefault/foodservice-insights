@@ -31,8 +31,8 @@ manifest, the run log) — see [`python/lab/README.md` § The pipeline](../lab/R
 
 [`tests/report/pdf/__screenshots__/`](tests/report/pdf/__screenshots__/) holds a PNG of every page
 of the customer's PDF, so a PR that changes the PDF shows each changed page as an image diff, and
-an unintended change fails `just test`. It doubles as a gallery of the report.
+an unintended change fails `just test-screenshots`. It doubles as a gallery of the report.
 
-`just test` skips them, since pixels differ by platform: `just test-screenshots` compares them in
-a pinned Linux container, so it needs Docker. After an intended change, run
-`just screenshots-update` and commit the result.
+Pixels differ by platform, so `just test-screenshots` compares them in a pinned Linux container
+and needs Docker; `just test` skips them. After an intended change, run `just screenshots-update`
+and commit the result.

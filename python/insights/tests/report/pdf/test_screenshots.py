@@ -3,7 +3,7 @@ the report and shows a reviewer each changed page as an image diff.
 
 Pages are rasterized from their matplotlib figures with Agg, not from the PDF: that needs no PDF
 renderer, and matplotlib already tests its own PDF backend. Agg's pixels differ by platform, so
-this runs only in `screenshots.Dockerfile`'s image, through `just test-screenshots`.
+this runs only in the image this directory's `Dockerfile` builds, through `just test-screenshots`.
 
 Concurrency: other sessions may run this test in the same checkout at the same time. So the
 actual pages go to this test's own `tmp_path`, a failure's images go to a fresh directory under

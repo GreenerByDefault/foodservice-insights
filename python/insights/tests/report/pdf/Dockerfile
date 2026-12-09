@@ -1,11 +1,8 @@
 # The one environment that renders `__screenshots__/`. Agg rasterizes inside the Python process,
 # and matplotlib's macOS and Linux builds antialias a diagonal line a shade apart, so the test runs
 # here rather than on the host. `just test-screenshots` builds and runs it at `linux/arm64`, native
-# on Apple Silicon and on CI's arm runner; Linux x86 renders the same pixels, but nothing relies on
+# on Apple Silicon and on CI's ARM runner; Linux x86 renders the same pixels, but nothing relies on
 # that.
-#
-# Not named `Dockerfile`: `.github/filters.yml` keeps those out of the `python` filter, and a
-# change here must rerun `py-screenshots`.
 #
 # Build from the repo root: the Justfile does. No `# syntax=` line, which would cost a registry
 # lookup on every run; the built-in frontend has everything this file uses.

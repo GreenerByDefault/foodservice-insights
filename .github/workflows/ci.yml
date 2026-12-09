@@ -259,7 +259,7 @@ jobs:
       - uses: ./.github/actions/setup-python
       - run: just test
 
-  # Through the same `linux/arm64` image as `just test-screenshots` locally, on an arm runner so it
+  # Through the same `linux/arm64` image as `just test-screenshots` locally, on an ARM runner so it
   # runs natively. Its own job, so `py-unit` needs no Docker.
   py-screenshots:
     name: 'Python: PDF screenshots'
