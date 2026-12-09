@@ -221,8 +221,8 @@ categories:
 
 - name: Oat Milk
   cool_food_pledge_name: Oat Milk
-  emission_factor_us: 0.89
-  emission_factor_europe: 0.62
+  emission_factor_us: &oat_milk_us 0.89
+  emission_factor_europe: &oat_milk_europe 0.62
   is_animal_product: false
   template_product_category: Plant-Based Dairy & Egg
   type: drink
@@ -287,9 +287,9 @@ categories:
 
 - name: Dairy Alternative (Unspecified)
   cool_food_pledge_name: Unspecified non dairy milk
-  # The mean of the four named plant milks' factors in each region.
-  emission_factor_us: 0.8075
-  emission_factor_europe: 0.6925
+  # Oat Milk's factors: GBD expects most plant milk that names no plant to be oat.
+  emission_factor_us: *oat_milk_us
+  emission_factor_europe: *oat_milk_europe
   is_animal_product: false
   template_product_category: Plant-Based Dairy & Egg
   type: drink

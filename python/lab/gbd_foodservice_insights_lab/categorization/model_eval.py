@@ -87,6 +87,13 @@ _NAMES_A_PROTEIN: Final = (
     r"|turkey|duck|lamb|fish|salmon|\bcod\b|tuna|shrimp|prawn|sausage|burger|nugget|crumble"
     r"|\bmince\b|meatball|\bballs?\b|cheese|\begg\b"
 )
+_NON_DAIRY_WORDS: Final = r"\bvegan\b|dairy.?free|non.?dairy|plant.?based|\bdf\b|milk (?:sub|alt)"
+_DAIRY_WORDS: Final = (
+    r"milk|\bmlk\b|ice cream|gelato|frozen dessert|creamer|yogh?urt|\bbutter\b|sour cream|\bwhip"
+    r"|cheese|cheddar|mozzarella|parmesan"
+)
+_PLANT_MILK_WORDS: Final = r"\boat|almond|coconut|\bsoya?\b|cashew"
+_FROZEN_OR_SPREAD_WORDS: Final = r"ice cream|gelato|frozen dessert|creamer|\bwhip|\bbutter\b"
 
 # Kinds of product that take judgment, matched case-insensitively against the product name.
 HARD_SLICES: Final[Mapping[str, str]] = {
@@ -110,6 +117,14 @@ HARD_SLICES: Final[Mapping[str, str]] = {
     # burritos" Legumes, "vegan pasta primavera" No Matches Found.
     "vegan_dish": (
         rf"^(?!.*(?:{_NAMES_A_PROTEIN}))(?=.*(?:{_VEGAN_WORDS}))(?=.*(?:{_DISH_WORDS}))"
+    ),
+    # A dairy product made from a plant: "dairy free milk" is Unspecified non dairy milk, "oat
+    # milk gelato" Oat Milk, "vegan butter" No Matches Found. The near misses are a dairy ice
+    # cream with a plant flavor, like "coconut ice cream", almond butter, and sorbet, which has no
+    # milk. The random sample holds few: the plant milks are about 1% of the cache.
+    "dairy_alternative": (
+        rf"^(?=.*(?:{_NON_DAIRY_WORDS}))(?=.*(?:{_DAIRY_WORDS}))"
+        rf"|^(?=.*(?:{_PLANT_MILK_WORDS}))(?=.*(?:{_FROZEN_OR_SPREAD_WORDS}))|sorbet"
     ),
 }
 # A meatball, sausage or the like that names another meat, or Halal or Kosher, and no pork: where

@@ -105,6 +105,27 @@ def test_vegan_dish(product: str, covered: bool) -> None:
     assert slice_flags(pd.Series([product]))["vegan_dish"].tolist() == [covered]
 
 
+@pytest.mark.parametrize(
+    ("product", "covered"),
+    [
+        ("Milk Dairy Free Unsweetened", True),
+        ("MILK SUB, ALMOND SHELF STABLE", True),
+        ("Creamer Non-Dairy Hazelnut", True),
+        ("Vegan Cheddar Shreds", True),
+        ("Gelato Oat Hazelnut", True),
+        ("Ice Cream Coconut Pint", True),
+        ("Almond Butter Creamy", True),
+        ("Sorbet Lemon Cup", True),
+        ("Oat Milk Barista 32 oz", False),
+        ("Whole Milk Gallon", False),
+        ("Vegan Chocolate Cake", False),
+        ("Rolled Oats 25 lb", False),
+    ],
+)
+def test_dairy_alternative(product: str, covered: bool) -> None:
+    assert slice_flags(pd.Series([product]))["dairy_alternative"].tolist() == [covered]
+
+
 def test_draw_sample() -> None:
     cache = _cache(
         [(f"Cheddar {i}", CHEESE) for i in range(50)]
