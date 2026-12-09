@@ -96,8 +96,8 @@ catalog:
   vitest-browser-svelte: 3.1.0
 
   # --- Playwright -------------------------------------------------------------
-  playwright: 1.65.0
-  '@playwright/test': 1.65.0
+  playwright: 1.65.2
+  '@playwright/test': 1.65.2
 
   # --- Accessibility ----------------------------------------------------------
   axe-core: ^4.14.0
