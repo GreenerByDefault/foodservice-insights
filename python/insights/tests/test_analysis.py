@@ -14,6 +14,7 @@ import pytest
 from gbd_foodservice_insights import analysis
 from gbd_foodservice_insights.analysis import (
     LB_TO_KG,
+    AnalysisRequest,
     CachedCategorization,
     CategorizationSummary,
     InputSummary,
@@ -348,27 +349,12 @@ def _chart_titles(figure: Figure) -> list[str]:
     return [suptitle, *titles] if suptitle else titles
 
 
-def test_analyze_golden_deliverables(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_analyze_golden_deliverables(
+    golden_request: AnalysisRequest, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Pins what the PDF is built from and every workbook sheet. `UPDATE_GOLDEN=1` rewrites
-    the fixture, whose diff is then the review. The PDF's own bytes are not compared: the
-    title page is dated and its fonts vary by machine."""
-    baseline = pd.read_csv(Path(__file__).parent / "data" / "aggregated_baseline.csv")
-    baseline = baseline[baseline["category"].notna() & (baseline["category"] != "No Matches Found")]
-    cached = baseline.drop_duplicates("product")
-    request = a_request(
-        tmp_path,
-        counts=MonthlyCounts(
-            "people", MappingProxyType({"2023-10": 900, "2023-11": 1000, "2023-12": 1100})
-        ),
-        categorization_cache=tuple(
-            CachedCategorization(product, category, product.lower())
-            for product, category in zip(cached["product"], cached["category"], strict=True)
-        ),
-    )
-    request.input_csv.write_text(
-        input_csv_text(baseline[["product", "date", "kilos_total"]].itertuples(index=False))
-    )
-
+    the fixture, whose diff is then the review. The PDF's own pixels are pinned by
+    `report/pdf/test_screenshots.py`."""
     pdf_inputs: dict[str, Any] = {}
     write_report_pdf = analysis.write_report_pdf
 
@@ -407,7 +393,7 @@ def test_analyze_golden_deliverables(tmp_path: Path, monkeypatch: pytest.MonkeyP
     monkeypatch.setattr(analysis, "write_report_pdf", record_pdf_inputs)
     llm = KeywordLlmClient()
 
-    outcome = analyze(request, llm=llm)
+    outcome = analyze(golden_request, llm=llm)
 
     assert llm.calls == []
     assert outcome.new_categorizations == ()

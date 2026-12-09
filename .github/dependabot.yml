@@ -38,7 +38,7 @@ updates:
     open-pull-requests-limit: 10
 
   - package-ecosystem: "docker"
-    directories: ["/apps/worker", "/apps/web"]
+    directories: ["/apps/worker", "/apps/web", "/python/insights/tests/report/pdf"]
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10

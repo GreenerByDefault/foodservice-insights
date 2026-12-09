@@ -23,5 +23,16 @@ manifest, the run log) — see [`python/lab/README.md` § The pipeline](../lab/R
 | How a page or panel is drawn | `report/plots/figures.py` (`plot_*`), then `report/plots/panels.py` (`draw_*`) |
 | Warnings and diagnostics on the quality pages | `report/checks.py` — `run_all_diagnostics()` |
 | Client workbook tabs | `report/excel.py` — `write_client_workbook()` |
+| Screenshots of every PDF page | `tests/report/pdf/__screenshots__/` — see [§ Screenshots](#screenshots) |
 
 `report/pdf/` is PDF-only. Never edit a generated PDF; change the code and regenerate.
+
+## Screenshots
+
+[`tests/report/pdf/__screenshots__/`](tests/report/pdf/__screenshots__/) holds a PNG of every page
+of the customer's PDF, so a PR that changes the PDF shows each changed page as an image diff, and
+an unintended change fails `just test-screenshots`. It doubles as a gallery of the report.
+
+Pixels differ by platform, so `just test-screenshots` compares them in a pinned Linux container
+and needs Docker; `just test` skips them. After an intended change, run `just screenshots-update`
+and commit the result.

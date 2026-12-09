@@ -259,6 +259,44 @@ jobs:
       - uses: ./.github/actions/setup-python
       - run: just test
 
+  # Through the same `linux/arm64` image as `just test-screenshots` locally, on an ARM runner so it
+  # runs natively. Its own job, so `py-unit` needs no Docker.
+  py-screenshots:
+    name: 'Python: PDF screenshots'
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+        with:
+          just-version: 1.58.0 # see .github/actions/setup-python
+      - run: just test-screenshots
+      # Before the regenerate step below, so this run's failing images are kept.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: pdf-screenshot-diffs
+          path: python/insights/test-results/pdf-screenshots/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Regenerate screenshots
+        if: failure()
+        run: |
+          msg='PDF pages differ from their screenshots. If the change was intended, run '
+          msg+='`just screenshots-update` and commit python/insights/tests/report/pdf/__screenshots__ '
+          msg+='— or download the `pdf-screenshots` artifact from this run and commit that.'
+          echo "::notice::$msg"
+          just screenshots-update
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: pdf-screenshots
+          path: python/insights/tests/report/pdf/__screenshots__/
+          retention-days: 7
+          if-no-files-found: ignore
+
   py-lab:
     name: 'Python: lab lint + tests'
     needs: changes
@@ -335,6 +373,7 @@ jobs:
         ts-screenshots,
         py-static,
         py-unit,
+        py-screenshots,
         py-lab,
         system-e2e,
       ]

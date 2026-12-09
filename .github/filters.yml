@@ -12,9 +12,10 @@
 # (or is marked `# planned` and matches none). The merge queue runs every job unfiltered as a
 # second backstop.
 
-# Docker build inputs.
+# The apps' Docker build inputs. Not `**/Dockerfile`: the PDF screenshots' image is a Python test
+# input.
 docker_files: &docker_files
-  - '!**/Dockerfile'
+  - '!apps/*/Dockerfile'
   - '!.dockerignore'
 
 # Files no CI job depends on, full stop.
