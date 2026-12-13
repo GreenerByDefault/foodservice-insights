@@ -15,7 +15,7 @@ Names come from supplier catalogs, invoices and menus. They can have misspelling
 - Anything that might be a plant-based alternative to an animal product, like oat milk, non-dairy creamer or a Beyond Burger, and words like "meatless", "vegan" and "vegetarian".
 - A brand that tells what the food is, like Quorn or Beyond Burger.
 - Anything that might be a whole grain, nut, seed or legume, like "brown" in "brown rice", "wild" in "wild rice", and "soy" anywhere.
-- "liquid" on an egg product.
+- "liquid" on an egg product, and "aerosol" on a whipped topping or whipped cream.
 - The filling of a filled dish, like ravioli or stuffed pasta.
 - "double", as in "double beef burger".
 - A dressing's kind: "ranch dressing" or "caesar dressing", not just "dressing".

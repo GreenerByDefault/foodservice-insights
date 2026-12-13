@@ -53,7 +53,7 @@ Names can hold brand names, abbreviations and misspellings. "mf" means meat free
 - Pizza is "Cheese", whatever its toppings: a pepperoni and olive pizza or a chicken pesto pizza is "Cheese". A vegan pizza is "Plant-Based Cheese", whatever its toppings, like "vegan pepperoni pizza". A topping sold on its own is its meat, like "pepperoni for pizza" is "Pork (pig meat)".
 - Lasagna, and nachos served as a dish, are the protein they name, like "beef lasagna" is "Beef and Buffalo Meat" and "vegan lentil lasagna" is "Legumes". One that names none is "Cheese", like "vegetable lasagna", or "Plant-Based Cheese" when vegan, like "vegan nachos".
 - Cream cheese is "Cheese", not "Cream".
-- Whipped cream is "Cream", and so is a whipped topping that says it is dairy. Other whipped toppings are made from vegetable oil, so they are "No Matches Found", like a non-dairy or vegan one.
+- Whipped cream is "Cream", like "whipped cream topping", and so is a whipped topping that says it is dairy, frozen or not. An aerosol whipped topping is "Cream" too, unless it says it is non-dairy or vegan. Other whipped toppings, like a frozen one, a plain "whipped topping", or a non-dairy or vegan one, are made from vegetable oil, so they are "No Matches Found".
 - Cheesecake and cheese crackers are "No Matches Found".
 - Creamer, half and half and condensed milk are "Milk (Cow's milk)". A non-dairy creamer is "Oat Milk".
 - Rice pudding and custard are "Milk (Cow's milk)". Other puddings, like chocolate, vanilla or tapioca pudding, are "No Matches Found".
