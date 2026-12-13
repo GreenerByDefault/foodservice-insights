@@ -16,7 +16,7 @@ Names come from supplier catalogs, invoices and menus. They can have misspelling
 - A brand that tells what the food is, like Quorn or Beyond Burger.
 - Anything that might be a whole grain, nut, seed or legume, like "brown" in "brown rice", "wild" in "wild rice", and "soy" anywhere.
 - "liquid" on an egg product, and "aerosol" on a whipped topping or whipped cream.
-- The filling of a filled dish, like ravioli or stuffed pasta.
+- The filling of a filled dish, like ravioli or stuffed pasta, and a cuisine that hints at what is inside one, like "Mexican", "Tex-Mex" or "Cajun": "Tex-Mex Vegetarian Burrito" is "tex-mex vegetarian burrito", not "vegetarian burrito".
 - "double", as in "double beef burger".
 - A dressing's kind: "ranch dressing" or "caesar dressing", not just "dressing".
 
