@@ -18,9 +18,11 @@ Names can hold brand names, abbreviations and misspellings. "mf" means meat free
 - When a product names two meats:
   - Sausages, hot dogs, pepperoni and salami made of pork and beef are "Pork (pig meat)".
   - Anything else that names beef and another meat is "Beef and Buffalo Meat". For example, "chicken and beef meatballs" and "beef and turkey taco".
+  - Any other product is its main meat, the one it is built on, not one added for flavor or as a topping. A "chicken bacon melt", a "turkey and ham club" and a "chicken and chorizo stew" are "Poultry (Chicken & Turkey)", even when the other meat is named first, like a "bacon chicken wrap". A "shrimp and sausage jambalaya" is "Shellfish (Shrimp & lobster)".
+  - When neither meat is the main one, like a "chicken and shrimp paella", it is the first of these it names: lamb, shellfish, pork, fish, poultry.
 - Meat loaf, meatballs, meat sauce, sausages, hot dogs, pepperoni and salami are the meat they name: "beef bratwurst" is "Beef and Buffalo Meat", and "turkey meatloaf", "chicken hot dog" and "kosher chicken sausage" are "Poultry (Chicken & Turkey)". When one names no meat, and is the only meat in the product, assume its usual recipe:
-  - Meat loaf and meat sauce, like a "spaghetti bolognese", are "Beef and Buffalo Meat", because they are usually beef.
-  - Meatballs are "Beef and Buffalo Meat", because they are usually beef or a blend of beef and pork, and a blend of beef and another meat is Beef.
+  - Meat loaf is "Beef and Buffalo Meat", because it is usually beef.
+  - Meatballs and meat sauce, like a "spaghetti bolognese", are "Beef and Buffalo Meat", because they are usually beef or a blend of beef and pork, and a blend of beef and another meat is Beef.
   - Sausages, pepperoni and salami are "Pork (pig meat)", because they are usually pork or a blend of pork and beef, which for these is Pork.
   - Hot dogs are "Pork (pig meat)": an all-beef hot dog says it is beef, so one that does not is usually a blend with pork.
   - Halal and Kosher products never contain pork, so a Halal or Kosher one is "Beef and Buffalo Meat", like "halal salami" and "kosher hot dogs".
@@ -40,7 +42,7 @@ Names can hold brand names, abbreviations and misspellings. "mf" means meat free
   - A meat with another flavor is still that meat: "smoke flavor ham" is "Pork (pig meat)" and "chargrill flavor chicken breast" is "Poultry (Chicken & Turkey)".
 - A soup that names a meat, poultry, fish or shellfish is that meat, even when it is cream based: "chicken and rice soup" and "cream of chicken soup" are "Poultry (Chicken & Turkey)", "beef barley soup" is "Beef and Buffalo Meat", any clam chowder is "Fish & Mollusks" and "lobster bisque" is "Shellfish (Shrimp & lobster)". A meatball soup, like Italian wedding, is "Beef and Buffalo Meat".
   - A bean, lentil or split pea soup is "Legumes", even when it names a meat, like "split pea and ham soup". Minestrone is "No Matches Found".
-  - Any other soup is "No Matches Found", like "potato soup" or "roasted tomato soup", unless it is milk or cream based: a soup whose name says cream, creamy or bisque, a corn or potato chowder, or a cheese soup like broccoli cheddar is "Milk (Cow's milk)".
+  - Any other soup is "No Matches Found", like "potato soup" or "roasted tomato soup", even one usually made with a meat broth, like "avgolemono", unless it is milk or cream based: a soup whose name says cream, creamy or bisque, a corn or potato chowder, or a cheese soup like broccoli cheddar is "Milk (Cow's milk)".
 
 ## Eggs
 
@@ -61,7 +63,7 @@ Names can hold brand names, abbreviations and misspellings. "mf" means meat free
 - Ranch dressing is "Cream". Caesar dressing is "Mayo", and so is a Caesar salad that names no meat or fish. Italian dressing, French dressing and a dressing that names no kind are "No Matches Found".
 - Tzatziki is "Yogurt", not "Cream". So is a parfait.
 - Pastry made with butter, like "all butter pastry", is "No Matches Found", not "Butter".
-- Ice cream and other frozen dairy desserts are "Ice Cream", even one flavored with nuts or coconut, like "almond ice cream bar". A fruit ice, like sorbet, an ice pop or a frozen fruit bar, is "No Matches Found". A vegan or dairy-free one is covered below.
+- Ice cream and other frozen dairy desserts are "Ice Cream", even one flavored with nuts or coconut, like "almond ice cream bar". So is a frozen dessert or frozen nutrition supplement that does not say what it is made from, like "vanilla frozen dessert cup". A fruit ice, like sorbet, an ice pop or a frozen fruit bar, is "No Matches Found". A vegan or dairy-free one is covered below.
 
 ## Plant-based alternatives
 
