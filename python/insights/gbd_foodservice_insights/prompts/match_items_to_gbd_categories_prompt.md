@@ -51,7 +51,7 @@ Names can hold brand names, abbreviations and misspellings. "mf" means meat free
 ## Dairy
 
 - Pizza is "Cheese", whatever its toppings: a pepperoni and olive pizza or a chicken pesto pizza is "Cheese". A vegan pizza is "Plant-Based Cheese", whatever its toppings, like "vegan pepperoni pizza". A topping sold on its own is its meat, like "pepperoni for pizza" is "Pork (pig meat)".
-- Vegetable or vegetarian lasagna is "Cheese", and vegan lasagna is "Plant-Based Cheese". A lasagna that names its protein is that protein, like "vegan lentil lasagne" is "Legumes".
+- Lasagna, and nachos served as a dish, are the protein they name, like "beef lasagna" is "Beef and Buffalo Meat" and "vegan lentil lasagna" is "Legumes". One that names none is "Cheese", like "vegetable lasagna", or "Plant-Based Cheese" when vegan, like "vegan nachos".
 - Cream cheese is "Cheese", not "Cream".
 - Whipped cream is "Cream", and so is a whipped topping that says it is dairy. Other whipped toppings are made from vegetable oil, so they are "No Matches Found", like a non-dairy or vegan one.
 - Cheesecake and cheese crackers are "No Matches Found".
@@ -70,8 +70,8 @@ Names can hold brand names, abbreviations and misspellings. "mf" means meat free
 - A meat named alongside "meatless", "vegan" or "plant-based" is "Plant-based Meats": "pork sub meatless" is "Plant-based Meats", not "Pork (pig meat)". The rule is only for meats, so "apple crumble (vegan)" is not "Plant-based Meats".
 - A bean burger, like a black bean burger, is "Legumes". A vegetable burger or vegetable cutlet that names no bean is "Plant-based Meats".
 - When a dish's name says vegan or vegetarian and names no protein, classify it by what you know of the dish. Take the first of these that fits:
-  - A vegetarian pizza or lasagna is still "Cheese", and a vegan one "Plant-Based Cheese", as above.
-  - A dish usually made with beans or lentils is "Legumes". For example, "vegan chili", "vegan burritos", "vegan nachos" and "dal".
+  - Pizza, lasagna and nachos are still "Cheese" when vegetarian and "Plant-Based Cheese" when vegan, as above.
+  - A dish usually made with beans or lentils is "Legumes". For example, "vegan chili", "vegan burritos" and "dal".
   - A dish built on meat is "Plant-based Meats", because its vegan version swaps the meat for tofu, soy mince, jackfruit or another substitute. This covers most curries and stews, savory pies and minced meat dishes, for example "vegan pad thai", "vegan green curry", "vegan goulash" and "vegan stroganoff".
   - A dish with no protein, just rice, noodles, pasta or vegetables, is "No Matches Found". For example, "vegan vegetable paella" and "vegan pasta primavera".
 - A non-dairy milk that names no plant is "Unspecified non dairy milk".
