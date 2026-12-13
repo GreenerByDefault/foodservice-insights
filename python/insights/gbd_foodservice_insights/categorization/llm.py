@@ -265,7 +265,7 @@ class AnthropicLlmClient:
         return self._complete(
             "clean",
             load_prompt("clean_item_name_prompt.md"),
-            f"classify {_strip_pack_counts(item)} according to your instructions",
+            f"Product name: {_strip_pack_counts(item)}",
             "name",
             CLEAN_FORMAT,
         ).lower()
@@ -274,7 +274,7 @@ class AnthropicLlmClient:
         return self._complete(
             "match",
             _categories_prompt("match_items_to_gbd_categories_prompt.md", categories),
-            f"classify {_strip_pack_counts(item)} according to your instructions",
+            f"Product name: {_strip_pack_counts(item)}",
             "category",
             _one_field_format(
                 "category", {"type": "string", "enum": [*categories, NO_MATCHES_FOUND]}
