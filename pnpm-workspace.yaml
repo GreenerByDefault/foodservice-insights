@@ -18,9 +18,9 @@ catalog:
   '@biomejs/biome': 2.6.10
 
   # --- Svelte ------------------------------------------------------------
-  svelte: ^5.60.1
+  svelte: ^5.60.2
   svelte-check: ^4.7.9
-  '@sveltejs/kit': ^3.4.1
+  '@sveltejs/kit': ^3.5.0
   '@sveltejs/adapter-node': ^6.0.6
   '@sveltejs/vite-plugin-svelte': ^7.3.3
   vite: ^8.4.1
