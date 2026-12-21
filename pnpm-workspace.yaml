@@ -38,7 +38,7 @@ catalog:
   bits-ui: ^2.22.0
   clsx: ^2.1.1
   tailwind-merge: ^3.7.3
-  tailwind-variants: ^3.3.1
+  tailwind-variants: ^4.1.0
   # Only here because bits-ui peer-depends on it; our own code never imports it.
   '@internationalized/date': ^3.12.4
   # Transitive deps of bits-ui; direct because our own code (the ported file-drop-zone) imports
