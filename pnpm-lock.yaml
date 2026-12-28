@@ -79,8 +79,8 @@ catalogs:
       specifier: ^4.0.1
       version: 4.0.1
     kysely:
-      specifier: ^0.29.9
-      version: 0.29.9
+      specifier: ^0.29.10
+      version: 0.29.10
     pg:
       specifier: ^8.23.1
       version: 8.23.1
@@ -215,7 +215,7 @@ importers:
         version: 2.120.0
       kysely:
         specifier: 'catalog:'
-        version: 0.29.9
+        version: 0.29.10
       valibot:
         specifier: 'catalog:'
         version: 1.5.0(typescript@6.0.3)
@@ -330,7 +330,7 @@ importers:
         version: link:../../packages/storage
       kysely:
         specifier: 'catalog:'
-        version: 0.29.9
+        version: 0.29.10
       valibot:
         specifier: 'catalog:'
         version: 1.5.0(typescript@6.0.3)
@@ -370,7 +370,7 @@ importers:
         version: 2.120.0
       kysely:
         specifier: 'catalog:'
-        version: 0.29.9
+        version: 0.29.10
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -405,7 +405,7 @@ importers:
         version: link:../core
       kysely:
         specifier: 'catalog:'
-        version: 0.29.9
+        version: 0.29.10
       pg:
         specifier: 'catalog:'
         version: 8.23.1
@@ -1318,8 +1318,8 @@ packages:
       prettier:
         optional: true
 
-  kysely@0.29.9:
-    resolution: {integrity: sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==}
+  kysely@0.29.10:
+    resolution: {integrity: sha512-iA90P/U8gpUd2LNn3rm4Y+aZnOdBkN+AWzHHgBPe8tVNC3BtOvmMY1uYngwFSK/bZ71a9b6EXY8hoEwAt2rgNA==}
     engines: {node: '>=22.0.0'}
 
   lightningcss-android-arm64@1.33.0:
@@ -2692,7 +2692,7 @@ snapshots:
       - '@electric-sql/pglite'
       - pg-native
 
-  kysely@0.29.9: {}
+  kysely@0.29.10: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true
